@@ -1,0 +1,53 @@
+# Conceptual framework and hypotheses {#sec-framework}
+
+A child with a congenital anomaly appears in claims only when the child is enrolled in JKN, receives a diagnosis, has the diagnosis coded, and a covered service files a claim (@fig-framework). Claims therefore reflect coded primary-care contacts, hospital outpatient visits and admissions carrying a code from Q00 to Q99 or a correction package. Claims also show the amount verified for each claim and deaths recorded in hospital or in the membership file. Claims do not record defect type or severity, the operation performed or screening before birth. The hypotheses state the patterns expected in claims if @sec-intro accurately describes how JKN provides care for congenital anomalies. Each hypothesis names where the expected pattern would appear. The hypotheses were written after examination of earlier results from the same data. The paper tests each hypothesis by describing the sample.
+
+```{r}
+#| label: fig-framework
+#| fig-cap: "**Conceptual framework: from a birth defect to a record in JKN claims, what the claims record at each step and what lies outside the claims.** The diagram is conceptual and no arrow was estimated. The tags above each step show the hypotheses H1 to H7 that the step carries, and the hypotheses are stated in the text of @sec-framework. Source: framework developed for this paper from the literature cited in @sec-intro."
+#| fig-width: 9
+#| fig-height: 5.4
+# Conceptual diagram of the pathway; uses no data. Reads R/08_framework.R; writes nothing.
+f_framework()
+```
+
+**Patients are younger than JKN members and live mostly on the large islands where most members live (H1).** A congenital anomaly is present from birth, and a defect that is found early in life stays in care for many years [@who2023birthdefects; @vanderlinde2011]. The share of children among patients is therefore expected to be well above the share of children among members. Patients are also expected to live mostly on Java and Sumatra, the islands with most members, and to be too few in many provinces to support a rate.
+
+**Many patients reach JKN for the anomaly after infancy because detection is incomplete and some anomalies are mild (H2).** Improved postnatal detection of mild heart lesions explains most of the rise in the reported birth prevalence of heart defects [@liu2019], so a mild lesion may go unrecognised until detection improves. In Indonesia, late detection brings adults with a congenital heart defect to a national referral centre for surgery, with a mean age of `r N$wil_age$text` years [@wilamarta2011], and a registry of adults found mostly young women [@dinarti2020]. The share of patients with a first claim in the first year of life is therefore expected to be small, while a large share is expected to make the first claim as an adult.
+
+**Care is delivered mostly in hospital, hospital claims follow a referral from primary care, and the referral often crosses a district border (H3).** A small number of centres perform procedures for complex anomalies, and the centres are unevenly distributed across the islands [@rahmat2025]. Hospital claims are therefore expected to account for most patients and contacts, and a large share of hospital claims is expected to include a referral link from primary care. A share of referrals is expected to cross the border of the district of residence because the centres are few.
+
+**Surgical correction is recorded for a minority of the patients with a heart defect or a cleft, mostly as cardiac procedures in admissions, and the number of corrections rises over the years (H4).** Surgery can treat many heart defects and clefts, but access to surgery is limited in low-resource settings [@musa2017; @mossey2009; @rahmat2025]. The share of patients with a heart defect or a cleft who have a recorded correction is therefore expected to be low. Cardiac procedures are expected to outnumber cleft repairs, and the number of corrections is expected to rise as more centres operate.
+
+**Deaths in hospital are highest for chromosomal and heart anomalies and lowest for clefts (H5).** Heart defects are the leading cause of death among congenital birth defects in the countries with the most births [@kuang2026]. In Korean claims, a heart defect accompanies Down, Edwards or Patau syndrome in `r N$kwon_chd_lo$text` to `r N$kwon_chd_hi$text` of registered patients. In-hospital mortality is about one third in Edwards and Patau syndromes [@kwon2026]. Inpatient case fatality is therefore expected to be highest in the chromosomal and heart groups and lowest in the cleft group, where repair is elective.
+
+**Spending is concentrated in admissions, surgical correction and a small share of patients (H6).** An admission is expected to cost more than an outpatient visit, an admission with a surgical procedure is expected to cost more than an admission without one, and a few patients are expected to account for a large share of the amount. Admissions are therefore expected to account for most of the verified amount, and corrections for a large share. The paper tests the expectation by breaking down the verified amount by service category and ranking patients by amount.
+
+**Patients served and corrections differ by membership segment and province, following ability to pay and the location of surgical centres more closely than need (H7).** The anomalies are present from birth, so need has no reason to rise with income. A gradient in the served rate or the correction rate across membership segments would therefore signal a difference in access, enrolment or diagnosis, a pattern described by the inverse care law [@hart1971]. The eastern provinces of Indonesia have higher mortality from congenital heart anomalies and limited access to care [@iqhrammullah2025], so the correction rate is expected to be lowest in provinces far from the centres.
+
+```{r}
+#| label: tbl-hypotheses
+#| tbl-cap: "Hypotheses, the pattern each hypothesis expects in claims, and the data still missing to test the hypothesis fully"
+# Table of the seven hypotheses with the section of the Results that tests each. Reads nothing; writes nothing.
+tab(data.frame(
+  No = paste0("H", 1:7),
+  `Pattern expected in claims` = c(
+    "A larger share of children among the patients than among the members; patients concentrated on Java and Sumatra",
+    "A small share of patients with the first claim in the first year of life; a large share with the first claim as an adult",
+    "Most patients with a hospital claim; many hospital claims with a referral link; a share of referrals across the district border",
+    "A low share of heart and cleft patients with a recorded correction; cardiac procedures outnumber cleft repairs; the number of corrections rises",
+    "The highest inpatient case fatality in the chromosomal and heart groups, the lowest in the cleft group",
+    "Most of the verified amount in admissions; a large share in corrections; a small share of patients with a large share of the amount",
+    "Higher served and correction rates in the segments that pay and in the provinces with surgical centres"),
+  `Tested in` = c("@sec-rq2 and @sec-rq3", "@sec-rq2", "@sec-rq5", "@sec-rq4", "@sec-rq6", "@sec-rq7", "@sec-rq8"),
+  `Data still missing` = c("Birth registry to compare the age at the first claim with the age at birth",
+                           "Date of the diagnosis before the first claim and prenatal screening records",
+                           "Distance from the home to the hospital and the referral letter",
+                           "Procedure codes of the operation and the severity of the defect",
+                           "Cause of death and deaths outside hospital",
+                           "Cost of the care paid outside JKN",
+                           "Household wealth linked to the members"),
+  check.names = FALSE))
+```
+
+*Note.* The hypotheses are descriptive expectations written after examination of earlier results from the same data. The paper makes no claim of registration before the analysis. *Source:* this study.

@@ -1,0 +1,61 @@
+## A.5 Code map {.unnumbered #sec-app-codemap}
+
+`r run_info()`
+
+@tbl-code-map lists every file of the analysis folder, what the file does, what the file reads and what the file writes. The render needs no database and no password. The aggregate tables come from a frozen file of the engine, because the cleaning and the aggregation of the engine ran inside the database of the sample and cannot be re-run from the folder. The rows of the hospital claims of the patients were copied once (R/00_extract.R), and the comorbidity count, the cost tables and the checks of the cohort rule run from these rows. The scripts follow, folded, below the table.
+
+```{r}
+#| label: tbl-code-map
+#| tbl-cap: "Code map of the analysis folder"
+# Every file of the paper, what it does, what it reads and what it writes. Reads nothing; writes nothing.
+tab(data.frame(
+  File = c("report_congenital_EN.qmd, sections/p01 to p11", "R/00_extract.R", "R/engine_congenital.R", "R/01_bundle.R", "R/02_corrections.R", "R/03_labels_en.R", "R/04_setup.R", "R/05_load.R",
+           "R/06_house.R", "R/07_text_helpers.R", "R/08_framework.R", "R/09_checks.R", "R/10_numbers.R", "R/11_workbook.R", "R/12_check_edition3.R", "R/arc_equity.R", "R/arc_map.R", "R/arc_style.R",
+           "R/arc_report_quarto.css, R/_arc/arc-report.scss, R/mobile_toc.html, R/apa.csl", "_quarto.yml, R/inline_css.R", "references.bib", "data/exhibit_map.csv",
+           "data/frozen/edition3/", "congenital_anomalies_jkn_aggregates.rds"),
+  `What it does` = c(
+    "The paper: runs the steps below in order, draws the exhibits and writes the text",
+    "Copies the raw hospital rows of the patients out of the database (read only) into data/",
+    "The engine that wrote the aggregate file from the database of the sample; kept for the record and not run by the render",
+    "Loads the aggregate file into the list A and the patient table pt",
+    "Rebuilds the table of the number of other diseases and the cost tables from the raw hospital rows, and checks that the cost code on the claimed amount returns the first engine",
+    "English display labels of the categories of the engine",
+    "Checks the packages, sets the options and the ARC style",
+    "Runs R/01 to R/03, defines the palette, the denominators of the rates and the table helper",
+    "Charts without a title of their own and one-line number helpers",
+    "Number register, table helper and run information",
+    "The conceptual diagram",
+    "Checks of the data, size of the cohort rule and arithmetic checks",
+    "Registers every number quoted in the text, with the external figures and their sources",
+    "Companion workbook and csv files of the numbers behind the exhibits",
+    "Optional check, not run by the render: compares the tables with the tables of edition 3",
+    "The equity method locked by ARC",
+    "The province map",
+    "The chart and table style",
+    "Page style, contents panel, phone layout and reference style",
+    "Quarto project: options of the page and the step that inlines the theme stylesheets after rendering",
+    "The sources cited in the text, each checked against PubMed, Crossref or the publisher record",
+    "Where each exhibit of edition 3 is now",
+    "The companion tables and the workbook of edition 3, kept for the comparison of the numbers",
+    "The aggregate tables of the engine; kept at the root because the deck and the manuscript build read the file there"),
+  Reads = c("The files below", "The BPJS Kesehatan sample in the database; the password comes from the environment variable PGPASSWORD", "The database of the sample", "congenital_anomalies_jkn_aggregates.rds",
+            "data/hospital_claims.rds", "Objects of R/01 and R/02", "R/arc_style.R", "R/01 to R/03", "Nothing", "Nothing", "Nothing", "Lists A and pt and the hospital rows of R/02", "Lists A and CK and the objects of R/05",
+            "The list XL of the exhibits", "outputs/tables/ and data/frozen/edition3/", "Nothing", "geo/", "Nothing", "Nothing", "Nothing", "Nothing", "Nothing", "Nothing", "Nothing"),
+  Writes = c("report_congenital_EN.html", "data/hospital_claims.rds", "congenital_anomalies_jkn_aggregates.rds", "Nothing", "Nothing", "Nothing", "Empty folders under outputs/", "Nothing", "Nothing",
+             "outputs/\\_numbers.csv at the end of the render", "Nothing", "Nothing", "outputs/\\_numbers.csv", "outputs/tables/*.csv and outputs/congenital\\_anomalies\\_tables.xlsx", "Nothing", "Nothing",
+             "outputs/I\\_served\\_rate\\_map.svg and .png", "Nothing", "Nothing", "The inlined html", "Nothing", "Nothing", "Nothing", "Nothing"),
+  check.names = FALSE))
+```
+
+*Note.* All paths are relative to the analysis folder. No step of the render writes to the data archive or to a database. The workbook outputs/congenital_anomalies_tables.xlsx is read by the slide deck of the analysis folder. *Source:* this study.
+
+```{r}
+#| label: code-listing
+#| results: asis
+# Print every script of the pipeline as a folded code block, so that readers see the code that made the numbers. Reads the scripts of R/; writes nothing.
+cat("\n**The scripts that make the numbers follow, folded, in the order in which the scripts run.**\n\n")
+for (f in c("R/00_extract.R", "R/engine_congenital.R", "R/01_bundle.R", "R/02_corrections.R", "R/03_labels_en.R", "R/04_setup.R", "R/05_load.R", "R/06_house.R", "R/07_text_helpers.R",
+            "R/arc_equity.R", "R/arc_map.R", "R/08_framework.R", "R/09_checks.R", "R/10_numbers.R", "R/11_workbook.R", "R/12_check_edition3.R")) {
+  cat("<details><summary>", f, "</summary>\n\n```r\n", paste(readLines(f), collapse = "\n"), "\n```\n\n</details>\n\n", sep = "")
+}
+```

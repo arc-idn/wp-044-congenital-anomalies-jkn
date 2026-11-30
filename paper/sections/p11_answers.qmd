@@ -1,0 +1,17 @@
+# Answers to the research questions {#sec-answers}
+
+**RQ1. JKN served `r N$y24$text` weighted patients in 2024, and the annual rate of patients served fell from `r N$rate15$text` to `r N$rate24$text` per 100,000 members between 2015 and 2024.** The weighted number of patients rose `r N$fold$text`-fold while membership rose `r N$memfold$text`-fold, so the proportion of members served fell. The cohort includes `r N$n_pat$text` patients in the sample.
+
+**RQ2. Patients are much younger than members. Among patients with a recorded age, only `r N$neo_inf$text` had a first claim before the first birthday, while `r N$late$text` had a first claim at 16 years or more.** Patients younger than 15 years make up `r N$u15_pat$text` of patients, compared with `r N$u15_mem$text` of members. The self-paying and formal-worker segments account for a larger share of patients than of members.
+
+**RQ3. Java and Sumatra hold `r N$isl_two$text` of the patients with a known island, Jawa Barat holds `r N$prov1$text` of the weighted patients, and `r N$mf_kab$text` of the patients are registered in the district of residence.** The cumulative rate of patients served is `r N$srp_top1$text` per 100,000 members in DKI Jakarta, against `r N$srp_low$text` in Kalimantan Barat.
+
+**RQ4. Claims record `r N$corr24$text` weighted correction episodes in 2024, a rate of `r N$corr_rate24$text` per million members. Claims record a correction for `r N$cov_chd$text` of patients coded Q20 to Q28 and `r N$cov_cleft$text` of patients coded Q35 to Q37.** Cardiac procedures make up `r N$chd_ep24$text` of the episodes. Of weighted patients with a correction package, `r N$noq_surg_share_w$text` carry no congenital code.
+
+**RQ5. Of the weighted patients, `r N$cov_hosp_any$text` had a hospital contact and `r N$cov_fktp_only$text` were seen only in primary care.** Outpatient visits make up `r N$set_out$text` of hospital claims, and `r N$own_pub$text` of hospital claims are from public hospitals. In 2024, `r N$ref24$text` of the hospital claims carry a referral link, and `r N$refgeo_cross_any$text` of the referrals cross a district border.
+
+**RQ6. The inpatient case fatality is `r N$cfr_all$text`, highest in the chromosomal group with `r N$cfr_chrom$text` and lowest in the cleft group with `r N$cfr_cleft$text`.** Heart failure is recorded for `r N$hf$text` of the hospital patients, and `r N$cc0$text` of the hospital patients have none of the five counted diseases.
+
+**RQ7. The verified amount of the hospital claims was IDR `r N$cost_all$text` billion from 2015 to 2024 and IDR `r N$cost24$text` billion in 2024.** Corrections make up `r N$corr_cost_share$text` of the verified amount, while admissions carry `r N$adm_share$text`. The costliest 10 per cent of patients account for `r N$par10$text`.
+
+**RQ8. The correction rate is `r N$icl_nonpbi$text` per 100,000 members in non-subsidised segments, against `r N$icl_pbi$text` in subsidised segments, a ratio of `r N$icl_agg$text`, with a concentration index of `r N$ci$text`.** The rate in DKI Jakarta is `r N$gap_ratio$text` times the rate in Maluku Utara. The lowest provincial rates rest on `r N$des_n_lo$text` to `r N$des_n_hi$text` patients in the sample.

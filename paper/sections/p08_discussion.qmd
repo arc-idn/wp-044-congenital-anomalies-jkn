@@ -1,0 +1,89 @@
+# Discussion {#sec-discussion}
+
+## Principal findings {#sec-disc-principal}
+
+**JKN served `r N$y24$text` weighted patients with a congenital anomaly in 2024, and the annual rate of patients served fell from `r N$rate15$text` to `r N$rate24$text` per 100,000 members between 2015 and 2024.** The number of patients rose `r N$fold$text`-fold while membership rose `r N$memfold$text`-fold, so the claims record slow growth in patient numbers and a fall in the proportion of members served. Patients are much younger than members, and the cohort is based on `r N$n_pat$text` patients in the sample. Among patients with a recorded age, only `r N$neo_inf$text` had a first claim before the first birthday, while `r N$late$text` had a first claim at 16 years or more. Of the weighted patients, `r N$cov_fkrtl_only$text` were seen only in hospital, while `r N$cov_fktp_only$text` were seen only in primary care.
+
+**The claims record a correction for a minority of the patients with a heart defect or a cleft, and the recorded corrections are dominated by patients without a congenital code.** Claims record a correction for only `r N$cov_chd$text` of patients coded Q20 to Q28 and `r N$cov_cleft$text` of patients coded Q35 to Q37. Weighted correction episodes rose to `r N$corr24$text` in 2024, a rate of `r N$corr_rate24$text` per million members. Patients without a congenital code account for `r N$noq_ep24$text` of the episodes in 2024, so the correction rate among patients with a congenital code is far below the overall rate.
+
+**Deaths in hospital concentrate in the chromosomal group, and the verified amount concentrates in a small share of the patients and in admissions.** Inpatient case fatality was `r N$cfr_chrom$text` in the chromosomal group and `r N$cfr_chd$text` in the heart group, against `r N$cfr_cleft$text` in the cleft group. From 2015 to 2024, the verified amount of hospital claims totalled IDR `r N$cost_all$text` billion. Corrections represented `r N$corr_cost_share$text` of the verified amount, and the costliest 10 per cent of patients accounted for `r N$par10$text`.
+
+**The patients served and the corrections are unequal across segments and provinces.** The correction rate per 100,000 members is `r N$icl_nonpbi$text` in non-subsidised segments, compared with `r N$icl_pbi$text` in subsidised segments, a ratio of `r N$icl_agg$text`. The concentration index is `r N$ci$text`, and the correction rate in DKI Jakarta is `r N$gap_ratio$text` times the rate in Maluku Utara.
+
+## Comparison with other studies {#sec-disc-comparison}
+
+**The age at the first claim agrees with the late presentation reported by studies of Indonesian centres, and the claims do not measure the age at birth.** A national referral centre reports a mean age of `r N$wil_age$text` years at surgery for adults with a congenital heart defect. The centre links late presentation to late detection and patients' socio-economic conditions [@wilamarta2011]. A registry of adults at one hospital found mostly young women [@dinarti2020]. Improved detection of mild heart lesions explains most of the worldwide rise in reported birth prevalence of heart defects [@liu2019], so the large share of patients first reaching JKN as adults is consistent with late detection of mild lesions. The claims show that the first claim comes late, but cannot show whether the lesion was mild, missed or only newly insured.
+
+**Clefts are rarer than heart defects in the cohort, as in births, and the low coverage of the correction agrees with the limited capacity of the centres.** The group coded Q20 to Q28 accounts for `r N$grp_chd$text` of weighted patients, while the group coded Q35 to Q37 accounts for `r N$grp_cleft$text`. The heart group is therefore `r N$chd_cleft_ratio$text` times as large as the cleft group in the sample. Heart defects occur in about `r N$chd_prev$text` per 1,000 live births and clefts in about `r N$cleft_prev$text` per 1,000, a ratio of `r N$birth_ratio$text` [@liu2019; @mossey2009]. The comparison is crude because the claims count patients with a claim over ten years, while birth prevalence is measured among live births. Indonesia counts about `r N$rahmat_chd$text` newborns with a congenital heart defect a year, and the centres that perform the surgery are few [@rahmat2025], so the low coverage of the correction in the claims agrees with the limited capacity of the centres.
+
+**The high case fatality of the chromosomal group agrees with the registration of chromosomal disorders in claims of other countries.** In Korean claims, a heart defect accompanied Down, Edwards or Patau syndrome in `r N$kwon_chd_lo$text` to `r N$kwon_chd_hi$text` of registered patients, and in-hospital mortality for Edwards and Patau syndromes was about one third [@kwon2026]. The cohort's chromosomal group has the highest inpatient case fatality, at `r N$cfr_chrom$text`, and combines syndromes the Korean study separates.
+
+**The regional pattern agrees with the unequal distribution of surgical centres and with a higher burden in the eastern provinces.** The correction rate is lowest in Maluku Utara, Papua and Nusa Tenggara Timur. A study of paediatric heart disease burden in Indonesia found higher mortality from congenital heart anomalies in the eastern provinces, where access to care is limited [@iqhrammullah2025]. Few centres perform paediatric cardiac surgery, and the centres are unevenly distributed [@rahmat2025]. Claims cannot show where patients from low-rate provinces had a correction.
+
+## Interpretation by hypothesis {#sec-disc-hypotheses}
+
+@tbl-hypothesis-read compares each hypothesis with the descriptive evidence in @sec-results. The table reports support when the expected pattern appears in the sample and states what claims cannot show. Case fatality is lower in the heart group than in the neural tube group, so H5 is supported in part.
+
+```{r}
+#| label: tbl-hypothesis-read
+#| tbl-cap: "Reading of the seven hypotheses against the results"
+# Table: each hypothesis with the evidence of the Results and the limit of the reading. Reads the register of numbers (R/10_numbers.R); writes nothing.
+tab(data.frame(
+  No = paste0("H", 1:7),
+  Reading = c("Supported",
+              "Supported",
+              "Supported",
+              "Supported, with a limit on what the corrections are",
+              "Partly supported",
+              "Supported",
+              "Supported, with a limit on what the gradient shows"),
+  Evidence = c(
+    paste0("Patients younger than 15 years: ", N$u15_pat$text, " of patients against ", N$u15_mem$text, " of members; Java and Sumatra hold ", N$isl_two$text, " of the patients"),
+    paste0("First claim before the first birthday: ", N$neo_inf$text, "; at 16 years or more: ", N$late$text, "; median age ", N$med_age$text, " years"),
+    paste0("Hospital contact for ", N$cov_hosp_any$text, " of the patients; referral link on ", N$ref24$text, " of the hospital claims in 2024; ", N$refgeo_cross_any$text, " of the referrals cross a district border"),
+    paste0("Correction recorded for ", N$cov_chd$text, " of the heart patients and ", N$cov_cleft$text, " of the cleft patients; cardiac episodes ", N$chd_ep24$text, " of the episodes in 2024; episodes ", N$corr17$text, " in 2017 and ", N$corr24$text, " in 2024"),
+    paste0("Inpatient case fatality: ", N$cfr_chrom$text, " (chromosomal), ", N$cfr_ntd$text, " (neural tube), ", N$cfr_chd$text, " (heart), ", N$cfr_cleft$text, " (cleft)"),
+    paste0("Admissions ", N$adm_share$text, " of the verified amount; corrections ", N$corr_cost_share$text, "; the costliest 10% of the patients carry ", N$par10$text),
+    paste0("Correction rate ", N$icl_nonpbi$text, " (not subsidised) against ", N$icl_pbi$text, " (subsidised) per 100,000; concentration index ", N$ci$text)),
+  `What the claims cannot show` = c(
+    "The age at birth, so the share of children among the births",
+    "Whether the lesion was mild, missed or only newly insured",
+    "The distance to the hospital and the reason for a referral across a border",
+    "Whether a cardiac package of a patient without a congenital code treated a congenital defect",
+    "Deaths outside hospital and the cause of death",
+    "Care paid outside JKN",
+    "Household wealth, so the gradient follows the segments and not income"),
+  check.names = FALSE))
+```
+
+*Note.* The comparison describes the sample without testing the hypotheses. *Source:* this study.
+
+## Limitations {#sec-disc-limitations}
+
+**The claims count patients served and not births.** Claims do not capture infants who die before reaching JKN, stillbirths or births without insurance. The number of patients is therefore a lower bound for the number of people with an anomaly, and the true burden and early mortality are larger.
+
+**The age is the age at the first claim, not the age at birth.** The large share of patients first appearing as adults combines late-manifesting anomalies, a gap in early detection and adults' first JKN enrolment; the share does not mean an anomaly arose in adulthood.
+
+**The correction is identified from the text of a package and from 2017 only.** A package that does not name the heart or the cleft is missed, so the corrections are a lower bound. Claims cannot distinguish operations within a family. No correction can be identified in 2015 and 2016.
+
+**The cohort includes patients with a correction package and no congenital code.** Of the sample patients with a correction package, `r N$noq_surg_share$text` carry no code from Q00 to Q99, and the weighted share is `r N$noq_surg_share_w$text`, so correction counts, correction costs and correction-rate gradients include patients whom claims cannot link to a congenital defect. A cardiac package may also treat acquired heart disease. The headline figures include patients without a congenital code. The share helps clarify what the figures measure. The figures cover cardiac and cleft procedures in the cohort and cannot isolate corrections of congenital defects.
+
+**A patient with several anomalies is counted in one group.** A fixed priority order puts heart defects first, and multiple anomalies (Q89) count only as a comorbidity.
+
+**Provinces with few patients are not shown, and the lowest correction rates rest on few patients.** The report shows the rate of patients served only for provinces with at least 20 patients. The five provinces with the lowest correction rates have `r N$des_n_lo$text` to `r N$des_n_hi$text` patients with a correction in the sample.
+
+**Deaths in hospital are under-counted.** Inpatient case fatality counts deaths during an episode. Deaths at home and before referral are not counted. The year of death in the membership file is recorded for only some years.
+
+**The other diseases are read from two diagnosis fields.** The analysis identifies conditions from FKL15A and SDX in hospital claims for the `r N$n_hosp_pts$text` hospital patients. FKL15A is empty in 2015 and 2016, and the analysis excludes primary-care diagnoses, so the shares and counts understate the other diseases, especially for care in 2015 and 2016.
+
+**The cost is the verified amount of the hospital claims in the case universe.** The cost figures are weighted national projections from hospital claims with a code from Q00 to Q99 or a correction package. Budget realisation for BPJS Kesehatan is a separate measure. The projections include spending on patients without a congenital code.
+
+## Implications for JKN and programme monitoring {#sec-disc-implications}
+
+**BPJS Kesehatan and the Ministry of Health can monitor congenital care in the claims, provided that the correction series separates patients with a congenital code from patients with a cardiac package alone.** Claims provide annual series of patients served by diagnostic group, age at the first claim and referral link. Interpreting the correction series as congenital corrections requires the diagnosis code alongside the package.
+
+**The age at the first claim is a measure that a monitoring report can use for the detection of congenital anomalies, and the report needs the age at birth to complete the measure.** The share of first claims in the first year of life, `r N$neo_inf$text`, is a floor that can be followed over time. Linking claims to the birth registry or newborn screening would show how many anomalies are found at birth.
+
+**The provinces with the lowest correction rates are the provinces to examine first for access to the centres.** The correction rate in Maluku Utara, Papua and Nusa Tenggara Timur is a small fraction of the rate in DKI Jakarta, and the sample counts are small. National counts of corrections by province of residence and hospital province would show whether patients from the low-rate provinces travel for surgery.
+
+**The concentration of the verified amount in a small share of the patients calls for monitoring of the packages for catheterisation and cardiothoracic procedures.** Packages for cardiac catheterisation and cardiothoracic procedures account for the highest spending. The median cost per correction episode is IDR `r N$ep_med24$text` million, compared with a mean of IDR `r N$ep_mean24$text` million.

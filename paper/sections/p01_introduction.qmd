@@ -1,0 +1,45 @@
+# Introduction {#sec-intro}
+
+## Congenital anomalies and the care they need {#sec-intro-disease}
+
+Congenital anomalies are structural or functional defects arising before birth and may be detected at birth or later in life [@who2023birthdefects]. Worldwide, an estimated `r N$who_neo$text` newborns die each year within 28 days of birth because of a congenital disorder. Congenital disorders cause a further `r N$who_u5$text` deaths among children aged 1 month to 5 years, and the most common severe disorders are heart defects, neural tube defects and Down syndrome [@who2023birthdefects]. As other causes of death in young children come under control, congenital disorders account for a larger share of deaths [@who2023birthdefects].
+
+Congenital heart disease is the largest group, accounting for nearly one third of all major congenital anomalies [@vanderlinde2011]. A systematic review of 260 studies found a birth prevalence of `r N$chd_prev$text` per 1,000 live births from 2010 to 2017. Improved postnatal detection of mild lesions explained most of the rise over time [@liu2019]. Clefts of the lip and palate arise in about `r N$cleft_prev$text` per 1,000 live births, and children with clefts need multidisciplinary care from birth into adulthood [@mossey2009]. Surgery can treat many heart defects and clefts, yet lack of awareness, access to care, infrastructure and specialists keeps children with heart disease from care in low-resource settings [@musa2017].
+
+Indonesia counts about `r N$rahmat_chd$text` newborns with congenital heart disease every year. The few centres performing paediatric cardiac surgery are unevenly distributed across the islands [@rahmat2025]. Late detection and socio-economic disadvantage may affect who reaches surgery. Adults with a congenital heart defect are among surgical patients in Indonesia. At a national referral centre, the mean age was `r N$wil_age$text` years [@wilamarta2011]. A registry at one hospital in Indonesia recorded `r N$dinarti_n$text` adults with congenital heart disease, mostly young women, and signs of pulmonary hypertension in `r N$dinarti_ph$text` of the patients [@dinarti2020]. A study of the burden of paediatric heart disease from 1990 to 2023 found higher mortality from congenital heart anomalies in the eastern provinces of Indonesia and linked the difference to limited access to care [@iqhrammullah2025]. Congenital heart disease is the leading cause of death among congenital birth defects in each of the ten countries with the most births, including Indonesia [@kuang2026].
+
+## The national insurance scheme and the claims recorded {#sec-intro-jkn}
+
+The national insurance scheme, *Jaminan Kesehatan Nasional* (JKN), is Indonesia's route to universal health coverage and pays for primary care and hospital services [@agustina2019]. BPJS Kesehatan administers JKN and releases claims from a sample of members for research [@fatimah2025]. Hospital claims record each admission and outpatient visit, including diagnosis fields, length of stay, claim package and amount. Primary-care claims record each contact. The membership file records each member's segment, residence and year of death.
+
+Claims capture contacts only when services file a claim. Claims do not record defect type or severity, the operation performed, prenatal diagnosis or screening, or births without insurance. A claims study therefore describes patients served by JKN without estimating Indonesia's birth prevalence of congenital anomalies. The number of patients served is a lower bound of the number of people with an anomaly. A claims study in Korea reports `r N$kwon_ratio$text` per 100,000 live births for five registered chromosomal disorders, using registered patients as the numerator [@kwon2026].
+
+Little is known from JKN claims about how many patients with a congenital anomaly the scheme serves, at what age patients first reach JKN, where patients receive care, how often claims record a surgical correction, what care costs and whether access is equal across membership segments and provinces. The institute's community surveys do not measure congenital anomalies, so the paper lacks a survey count to compare with the number of patients served.
+
+## Research questions {#sec-rq}
+
+The paper asks eight research questions (@tbl-rq). The first asks about the number of patients served and changes over time. The second asks about patient characteristics, while the third asks where patients live and are registered. The fourth asks how often claims record a surgical correction, and the fifth where care is delivered. The sixth concerns hospital stays, deaths, continuity of care and other diseases, and the seventh spending. The eighth asks whether patients served and corrections are spread equally across membership segments and provinces. The framework (@sec-framework) explains each question's expected claims pattern and rationale.
+
+```{r}
+#| label: tbl-rq
+#| tbl-cap: "Research questions and the evidence used for each"
+# Table of the eight research questions with the section of the Results that answers each. Reads nothing; writes nothing.
+rq <- data.frame(
+  RQ = paste0("RQ", 1:8),
+  `Research question` = c(
+    "How many patients with a congenital anomaly does JKN serve each year, and how has the number changed from 2015 to 2024?",
+    "Who are the patients by diagnostic group, age at the first claim, sex, membership segment and ward class, and how do the patients differ from the members of JKN?",
+    "Where do the patients live, and where are the patients registered for care?",
+    "How often do the claims record a surgical correction, of which kind, in which setting and after what interval from the diagnosis?",
+    "Where is the care delivered: in primary care, in hospital outpatient clinics or in admissions, in which hospitals, and after which referral?",
+    "What do the claims show about the stay in hospital, the deaths in hospital, the continuity of care and the other diseases of the patients?",
+    "What do the claims cost JKN, on which services, and how concentrated is the spending?",
+    "Are the patients served and the corrections spread equally across membership segments and provinces?"),
+  `Evidence in Chapter 5` = c("@sec-rq1", "@sec-rq2", "@sec-rq3", "@sec-rq4", "@sec-rq5", "@sec-rq6", "@sec-rq7", "@sec-rq8"),
+  check.names = FALSE)
+tab(rq)
+```
+
+*Note.* Congenital anomalies correspond to codes Q00 to Q99 of chapter XVII of the tenth revision of the International Classification of Diseases (ICD-10) [@whoicd10]. The paper also includes patients whose claims carry a correction package for a heart defect or a cleft (@sec-data-defs). *Source:* this study.
+
+Unless the text names a sample count, estimates describe patients and contacts in the regular sample, weighted to the national projection of JKN members. The paper does not estimate birth prevalence of congenital anomalies in Indonesia.

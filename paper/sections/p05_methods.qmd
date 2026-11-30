@@ -1,0 +1,64 @@
+# Methods {#sec-methods}
+
+## Design and units of analysis {#sec-methods-design}
+
+The descriptive analysis of claims does not estimate the effect of any exposure. Every difference between groups is an association. Three units of analysis appear in the study, and each exhibit names the unit in its caption. A **patient** is a person counted once. Patient counts describe the number served, profile, geography, deaths, concentration of spending and equity measures. A **claim or contact** is one service, and a patient may have many claims. Claim counts describe setting, referral, package and cost. An **inpatient episode** is one hospital admission. Inpatient episodes describe length of stay and case fatality. A **correction episode** is one date of correction for one patient.
+
+## Weighting and rates {#sec-methods-weights}
+
+Every count is the sum of PSTV15 weights for patients or claims, projecting the sample to JKN national membership. The annual served rate is the weighted number of patients in the year per 100,000 members of the national scheme. The annual correction rate is the weighted number of correction episodes per million members. Annual membership totals come from the national social security council. Rates by province, island and membership segment divide the ten-year weighted number of patients by the weighted number of sample members. The resulting proportion of members ever served is expressed per 100,000 members or per 1,000 members. The ten-year rate is not an annual rate, and the annual and ten-year rates are not compared. The report shows a provincial rate of patients served only where the sample includes at least 20 patients, because one patient shifts a rate based on fewer patients. The report shows correction rates for every province with a correction and gives sample counts for the provinces with the lowest rates.
+
+## Surgical correction and age at the first claim {#sec-methods-correction}
+
+A correction is a hospital claim with a package naming the cardiac or cleft family (@sec-data-defs), so the count is a lower bound of operations done. Claims do not distinguish operations within a family. Correction coverage is the share of patients in a diagnostic group (heart or cleft) with at least one correction episode. The interval from diagnosis to correction counts days from the first hospital claim with a code from the heart, cleft, neural tube or digestive groups to the first correction. The calculation includes patients in the four major structural anomaly groups with a hospital claim and a correction on or after the hospital claim. Age at the first claim represents the patient's age at first JKN contact for the anomaly. Claims cannot show age at birth. Age bands are neonate (0 to 27 days), infant (28 days to under 1 year), child aged 1 to 4 years, child aged 5 to 15 years, and adolescent or adult aged 16 years or more.
+
+## Hospital care, referral and other diseases {#sec-methods-care}
+
+Hospital claims are grouped by setting (outpatient or inpatient) and ownership (public or private). A claim has a referral link when the referring facility field (FKP02) names a facility. The field is populated from 2018. Member and referring-facility codes classify referrals as within the district, across a district border within the province, or across a province border. Hospital claims classify eight other-disease groups: prematurity P07, pneumonia J12 to J18, heart failure I50, sepsis A40 and A41, malnutrition E40 to E46, anaemia D50 to D64, epilepsy G40 and multiple anomalies Q89. The count of other diseases includes five groups: prematurity, pneumonia, heart failure, malnutrition and multiple anomalies. A patient with no code from a group in any hospital claim counts as having no disease in that group.
+
+## Equity measures {#sec-methods-equity}
+
+The **representation index** divides a group's share of patients by the group's share of sample members. A value above 1 means the group accounts for a larger share of patients than of members. The **inverse care law ratio** divides the informal self-paying segment's rate (PBPU) by the simple mean of the two subsidised segments' rates (PBI APBN and PBI APBD) [@hart1971]. A second ratio divides the weighted rate of all non-subsidised segments by the weighted rate of subsidised segments. The **concentration index** for the correction rate uses the form without a bounded-outcome correction and orders the five membership segments from the central subsidised segment to non-workers [@wagstaff1991]. The segment order is fixed by assumption because claims lack household wealth data. The index measures concentration by membership segment alone.
+
+## Cost and concentration of spending {#sec-methods-cost}
+
+Cost is the BPJS Kesehatan verified amount (field FKL48), weighted by PSTV15 and expressed in IDR billion in current rupiah without inflation adjustment. The initial calculation used the claimed amount (field FKL47), and the result agrees with an earlier calculation of the same data. The analysis then used the verified amount. Every cost figure excludes claims with a missing verified amount or an amount at or below zero. Correction-episode cost sums the verified correction-claim amounts for one patient on one date. Spending concentration ranks patients by the verified amounts of each patient's hospital claims. The measure reports the share of spending held by the top 1, 5, 10 and 20 per cent of patients, each weighted. Service categories are admissions for a correction, day cases and outpatient visits for a correction, admissions for the anomaly without a correction, and outpatient visits for the anomaly without a correction.
+
+## Inference {#sec-methods-inference}
+
+The paper reports weighted point estimates with the corresponding sample counts, without confidence intervals. The one per cent sample is small for the diagnostic groups, so a table gives the sample count for estimates based on few patients. The analysis uses no tests of statistical significance.
+
+## Assumptions {#sec-methods-assumptions}
+
+@tbl-assumptions lists the assumptions behind the Results and how each assumption affects the analysis.
+
+```{r}
+#| label: tbl-assumptions
+#| tbl-cap: "Assumptions of the analysis and what each assumption changes"
+# Table of the assumptions of the analysis. Reads nothing; writes nothing.
+tab(data.frame(
+  No = paste0("A", 1:9),
+  Assumption = c(
+    "The weights PSTV15 project the sample to the national membership",
+    "A claim with a code from Q00 to Q99 in any diagnosis field identifies a patient with a congenital anomaly",
+    "A correction package that names the cardiac or the cleft family marks a surgical correction",
+    "The package text is the group in which the claim was paid, and the text is available from 2017",
+    "The verified amount of a claim is attributed to the anomaly when the claim is in the case universe",
+    "The other diseases are read from the hospital claims of the patients",
+    "The five membership segments have a fixed order",
+    "The members of each year are the totals of the national social security council, and the members of the cumulative rates are the weighted sample",
+    "The age of a patient is the age at the first claim for the anomaly"),
+  `What the assumption changes` = c(
+    "The weighted members exceed the council total, so rates that divide by the weighted file are lower than rates that divide by the council total",
+    "People who are not diagnosed, not coded or not enrolled are absent, so the number served is a lower bound of the number of people with an anomaly",
+    "A patient with a cardiac package and no congenital code is counted, and the package may have treated acquired heart disease (Appendix A.4)",
+    "No correction can be identified in 2015 and 2016, so the series starts in 2017",
+    "The amount of a claim for a larger episode is counted as spending on the anomaly, and the spending of patients without a congenital code is included",
+    "Patients seen only in primary care have no information on other diseases, and the diseases of 2015 and 2016 are under-counted",
+    "The concentration index is a measure of the segments and not of wealth",
+    "The annual rate and the cumulative rate use different denominators and are not compared",
+    "A patient who was already known before the first claim of the sample is counted at the age of the first claim"),
+  check.names = FALSE))
+```
+
+*Note.* [Appendix A.4](#sec-app-checks) uses computed figures to examine assumptions A3 and A5. *Source:* this study.

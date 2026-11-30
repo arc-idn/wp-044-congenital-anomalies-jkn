@@ -1,0 +1,20 @@
+## A.6 Revision history {.unnumbered #sec-app-history}
+
+```{r}
+#| label: tbl-history
+#| tbl-cap: "Editions of the report and what changed in each edition"
+# Formal revision history of the report. Reads the register of numbers (R/10_numbers.R); writes nothing.
+tab(data.frame(
+  Edition = 1:6,
+  Date = c("3 August 2026", "8 September 2026", "8 November 2026", "20 November 2026", "24 November 2026", "26 November 2026"),
+  `What changed` = c(
+    "First edition, in English and in Indonesian.",
+    "Executable technical edition: the source code, including the extraction, is shown beside every table and figure; 28 tables and 21 figures unchanged from the first edition.",
+    paste0("The shares of the other diseases divide by the ", N$n_hosp_pts$text, " patients with a hospital claim and no longer by all ", N$n_pat$text, " patients; the row for three or more conditions of the table of the number of other diseases falls from ", N$cc3_old$text, " to ", N$cc3_new$text, " patients because a missing diagnosis field counts as no diagnosis; every cost figure is on the verified amount (FKL48), where the earlier editions summed the claimed amount (FKL47), and the total of the ten years moves from IDR ", N$cost_claimed$text, " billion to IDR ", N$cost_all$text, " billion; tables print the decimals that they hold; the cleaning and analysis re-run from the files of the project folder, in the house layout."),
+    paste0("Rewritten as a paper with an abstract, eight research questions, a framework with seven hypotheses, a data and a methods chapter, results by question, a discussion, data still required, answers to the questions, ", N$n_refs$text, " checked references and an appendix; all ", N$n_fig$text, " figures and ", N$n_tab$text, " tables of edition 3 kept and no number changed; statements and labels corrected and the cohort rule sized (Appendix A.1); English wording revised for the reader in a language pass."),
+    "Reader language: builder terms and references to builder appendices removed from the reader's text; no number changed.",
+    "English wording revised throughout under the ARC Editorial Standard (substantive prose edit). Numbers, exhibits and pages unchanged."),
+  check.names = FALSE))
+```
+
+*Note.* The numbers of tables and figures in the rows of the earlier editions are the numbers of those editions. *Source:* this study.

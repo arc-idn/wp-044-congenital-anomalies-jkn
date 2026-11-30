@@ -1,0 +1,148 @@
+# Appendix {.unnumbered}
+
+## A.1 Corrections of this edition {.unnumbered #sec-app-corrections}
+
+Every number of the tables of edition 3 is unchanged, and `r N$n_corr$text` statements and labels are corrected. @tbl-corrections gives each item in edition 3 and in this edition. The arithmetic checks of the tables follow the table of corrections.
+
+```{r}
+#| label: tbl-corrections
+#| tbl-cap: "Statements and labels that changed in this edition against edition 3"
+# Table of the corrections, edition 3 to this edition. Reads the register of numbers (R/10_numbers.R); writes nothing.
+cor <- data.frame(
+  Item = c("Direction of the served rate", "Early detection", "Contribution to child mortality", "Inverse care law", "Pattern by province",
+           "Referral and travel", "Coverage of the correction", "Surgical need", "Deaths in hospital", "Group of other anomalies",
+           "Staged correction", "Day cases", "Surgical centres"),
+  `Edition 3` = c("The subtitle of the chart of the served rate says that the rate rises with coding maturation and access",
+                  "Early detection is limited because patients first reach JKN at 16 years or more, partly a gap in early detection and referral",
+                  "The case fatality confirms congenital anomalies as an important contributor to child mortality within JKN",
+                  "An inverse care law exists, and children from poor families are less reached by surgical correction",
+                  "The province map shows access, detection and surgical capacity and not true burden",
+                  "A high share of referrals across districts signals service centralisation and a travel burden for families",
+                  "Correction coverage remains low, with the median of 165 days from diagnostic contact to correction",
+                  "Global surgical need far exceeds the paediatric cardiac-surgery capacity of Indonesia (literature)",
+                  "Unlike elective-surgery themes, congenital anomalies carry substantial inpatient mortality",
+                  "The residual group is a heterogeneous catch-all of unlike Q codes",
+                  "Staged correction, such as lip then palate or staged cardiac surgery",
+                  "Open cardiac correction is mostly inpatient, and catheterisation and cleft repair are more often day cases",
+                  "Paediatric cardiac surgery is centralised"),
+  `This edition` = c(paste0("The rate fell from ", N$rate15$text, " to ", N$rate24$text, " per 100,000 members, because membership grew faster than the number of patients; the rate counts care recorded in JKN"),
+                     "The claims cannot show why the first claim comes late: a mild or late-found defect, a gap in detection and a first enrolment are all possible",
+                     "The case fatality describes deaths in hospital in the sample, and the claims cannot show the share of child deaths that congenital anomalies cause",
+                     "The correction rate differs by segment, the claims carry the segment and not household poverty, and the cohort includes patients with a cardiac package and no congenital code",
+                     "The cumulative rate agrees with the distribution of the surgical centres and with a higher burden in the eastern provinces in the cited studies, and the claims cannot separate burden from access",
+                     "The claims show the share of referrals across a border and cannot show the reason or the travel",
+                     "The coverage is a lower bound, the interval is the median of the patients whose correction follows the first claim, and the claims do not show who needed an operation",
+                     "Not carried: the statement has no source; the paper cites about 50,000 newborns with a heart defect a year and a handful of centres",
+                     "The case fatality differs by group, and the statements name the group",
+                     paste0("The group also holds the ", N$noq_pct_w$text, " of the weighted patients who have no congenital code"),
+                     "The claims cannot show whether a second episode was planned",
+                     "Not carried: the claims do not show the type of the operation, and the day-case share is reported without a reason",
+                     "Stated with the source: few centres, unevenly distributed [@rahmat2025]"),
+  check.names = FALSE)
+stopifnot(nrow(cor) == N$n_corr$value)   # the count quoted in the text is the number of rows
+tab(cor)
+```
+
+*Note.* The statements of edition 3 are quoted in short. *Source:* this study.
+
+**Arithmetic checks.** @tbl-qa lists the arithmetic checks that the render runs. A check that fails stops the render.
+
+```{r}
+#| label: tbl-qa
+#| tbl-cap: "Arithmetic checks of the tables of the analysis"
+# Table: arithmetic consistency checks. Reads the checks of R/09_checks.R; writes nothing.
+tab(data.frame(Check = names(CK$checks), Result = ifelse(CK$checks, "Holds", "Fails"), check.names = FALSE))
+```
+
+*Note.* The checks compare the tables with the rows of the hospital claims and with each other. *Source:* this study.
+
+## A.2 Where the exhibits of the earlier edition went {.unnumbered #sec-app-map}
+
+@tbl-exhibit-map lists the `r N$n_exh$text` entries of edition 3, the `r N$n_fig$text` figures and the `r N$n_tab$text` tables with the boxes, and the place of each in this edition. Every exhibit is kept, and the tables that repeat the numbers of a figure are in Appendix A.3.
+
+```{r}
+#| label: tbl-exhibit-map
+#| tbl-cap: "Exhibits of edition 3 and where each is in this edition"
+# Table of the exhibits of edition 3 and their place in this edition. Reads data/exhibit_map.csv; writes nothing.
+em <- utils::read.csv("data/exhibit_map.csv", check.names = FALSE, stringsAsFactors = FALSE)
+tab(em)
+```
+
+*Note.* The numbers of tables and figures in the first column are the numbers of edition 3. *Source:* this study.
+
+## A.3 Companion tables {.unnumbered #sec-app-companion}
+
+The tables give the values plotted in the figures in @sec-results.
+
+```{r}
+#| label: tbl-c-island
+#| tbl-cap: "Patients by island of residence (companion to the chart of the islands). Unit: unique patients (weighted and sample) and per cent of patients with a known island."
+# Companion table of the chart of the islands. Reads A$geo_island; the numbers are in outputs/tables/A4_geo_island.csv.
+showtab(A$geo_island, NULL, NULL)
+```
+
+```{r}
+#| label: tbl-c-coverage
+#| tbl-cap: "Patients seen at primary care only, at hospital only or at both levels (companion to the chart of the levels). Unit: unique patients (sample and weighted) and per cent."
+# Companion table of the chart of the levels of care. Reads A$coverage; the numbers are in outputs/tables/B2_coverage.csv.
+showtab(A$coverage |> select(grpc, raw, wt, pct), NULL, NULL)
+```
+
+```{r}
+#| label: tbl-c-setting
+#| tbl-cap: "Hospital claims by setting (companion to the chart of the setting). Unit: claims (sample and weighted)."
+# Companion table of the chart of the setting. Reads A$setting_split; the numbers are in outputs/tables/C1_setting.csv.
+showtab(A$setting_split, NULL, NULL)
+```
+
+```{r}
+#| label: tbl-c-comorb
+#| tbl-cap: "Other diseases of the patients with a hospital claim (companion to the chart of the other diseases). Unit: unique patients with a hospital claim, sample count and per cent."
+# Companion table of the chart of the other diseases. Reads A$comorbid; the numbers are in outputs/tables/G1_comorbidity.csv.
+showtab(A$comorbid, NULL, NULL)
+```
+
+```{r}
+#| label: tbl-c-pareto
+#| tbl-cap: "Concentration of the verified amount among the patients (companion to the chart of the concentration). Unit: per cent of the weighted verified amount carried by the costliest patients."
+# Companion table of the chart of the concentration of spending. Reads A$pareto; the numbers are in outputs/tables/H3_pareto.csv.
+showtab(A$pareto, NULL, NULL)
+```
+
+## A.4 Data checks and choices of the analysis {.unnumbered #sec-app-checks}
+
+The two checks show how including patients with a correction package but no congenital code affects the correction series. The checks also compare the claimed and verified amounts.
+
+### Size of the cohort rule {.unnumbered #sec-app-noq}
+
+The cohort includes patients whose claims carry a correction package but no code from Q00 to Q99. @tbl-check-noq shows how including patients without a congenital code affects the correction series. Patients without a congenital code account for between `r N$noq_ep_lo$text` and `r N$noq_ep_hi$text` of weighted correction episodes, and between `r N$noq_cost_lo$text` and `r N$noq_cost_hi$text` of the verified amount for corrections. Of the `r N$n_surg$text` patients with a correction package, `r N$noq_surg_n$text` carry no congenital code; nearly all of these have a cardiac package and `r N$noq_surg_cleft$text` a cleft package. The reported figures include patients without a congenital code. The columns for patients with a congenital code show corrections for patients with a congenital code alone.
+
+```{r}
+#| label: tbl-check-noq
+#| tbl-cap: "Correction episodes and verified amount of the corrections, with the part that belongs to patients without a code from Q00 to Q99. Unit: weighted correction episodes; IDR billion, verified amount, weighted."
+# Table: size of the cohort rule by year. Reads the checks of R/09_checks.R; writes outputs/tables/check_noq_year.csv.
+cn <- CK$noq_year
+cn_out <- data.frame(Year = cn$yr, `Episodes` = round(cn$ep_all), `Episodes of patients without a congenital code` = round(cn$ep_noq),
+                     `Share of episodes (%)` = round(cn$share, 1), `Verified amount (IDR billion)` = round(cn$cost_all, 1),
+                     `Of patients without a congenital code (IDR billion)` = round(cn$cost_noq, 1), `Share of amount (%)` = round(cn$share_cost, 1), check.names = FALSE)
+addXL("check_noq_year", cn_out)
+tab(cn_out)
+```
+
+*Note.* Patients without a congenital code entered the cohort through a correction package alone. *Source:* BPJS Kesehatan Sample Data, regular sample, 2017-2024; hospital rows of the case universe; weighted by PSTV15.
+
+### Claimed and verified amount {.unnumbered #sec-app-cost}
+
+The total uses the amount verified by BPJS Kesehatan (field FKL48). Claims also record the amount hospitals claimed (field FKL47). @tbl-check-cost gives the annual total for each amount. Over the ten years, the claimed amount totalled IDR `r N$cost_claimed$text` billion and the verified amount totalled IDR `r N$cost_all$text` billion, so the difference is `r N$cost_diff_pct$text` of the verified total.
+
+```{r}
+#| label: tbl-check-cost
+#| tbl-cap: "Amount of the hospital claims of the case universe by year: claimed (FKL47) and verified (FKL48). Unit: IDR billion, weighted."
+# Table: claimed and verified amount by year. Reads the checks of R/09_checks.R; writes outputs/tables/check_cost_claimed_verified.csv.
+cv_out <- data.frame(Year = CK$claimed_verified$yr, `Claimed amount` = CK$claimed_verified$total_bil_idr_claimed,
+                     `Verified amount` = CK$claimed_verified$total_bil_idr_verified, Difference = round(CK$claimed_verified$diff, 1), check.names = FALSE)
+addXL("check_cost_claimed_verified", cv_out)
+tab(cv_out)
+```
+
+*Note.* Field FKL47 records the claimed amount, and field FKL48 records the verified amount. *Source:* BPJS Kesehatan Sample Data, regular sample, 2015-2024; weighted by PSTV15.

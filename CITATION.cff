@@ -1,0 +1,39 @@
+cff-version: 1.2.0
+message: "If you use this paper, its code or its tables, please cite the working paper as below."
+type: software
+title: "Congenital Anomalies in National Health Insurance, 2015-2024"
+version: "1"
+date-released: 2026-11-29
+url: "https://arcinstitute.or.id/working-papers/44/"
+repository-code: "https://github.com/arc-idn/wp-044-congenital-anomalies-jkn"
+license:
+  - CC-BY-4.0
+  - MIT
+authors:
+  - name: "ARC Research Center, Non-Communicable Diseases"
+abstract: "Congenital anomalies cause an estimated 240,000 deaths among newborns within 28 days of birth each year. Heart defects are the most common severe type (van der Linde et al., 2011; World Health Organization, 2023). Indonesia counts about 50,000 newborns with a congenital heart defect a year, and few centres perform paediatric cardiac surgery (Rahmat & Wardana, 2025). Little is known from national health insurance scheme (JKN) claims about how many patients with a congenital anomaly JKN serves, at what age patients first reach JKN, how often claims record a surgical correction, what care costs and whether access is equal across membership segments and provinces."
+keywords:
+  - "JKN Services"
+  - "birth defects"
+  - "neural tube defects"
+  - "surgical correction"
+  - "paediatric mortality"
+  - "JKN"
+  - "equity"
+preferred-citation:
+  type: report
+  title: "Congenital Anomalies in National Health Insurance, 2015-2024"
+  authors:
+    - name: "ARC Research Center, Non-Communicable Diseases"
+  institution:
+    name: "ARC Institute"
+  collection-title: "ARC Working Papers"
+  number: "44"
+  volume: 1
+  issue: "3"
+  version: "1"
+  year: 2026
+  month: 11
+  date-published: 2026-11-29
+  url: "https://arcinstitute.or.id/working-papers/44/"
+  license: CC-BY-4.0

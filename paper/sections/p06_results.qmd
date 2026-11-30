@@ -1,0 +1,775 @@
+# Results {#sec-results}
+
+## Patients served at a glance {#sec-overview}
+
+**JKN served `r N$y24$text` weighted patients with a congenital anomaly in 2024, and hospital claims for the cohort carried a verified amount of IDR `r N$cost24$text` billion in 2024.** The weighted number of patients served rose from `r N$y15$text` in 2015 to `r N$y24$text` in 2024 (@tbl-headline). Across the ten years, `r N$cov_fkrtl_only$text` patients were seen only in hospital, `r N$cov_fktp_only$text` only in primary care and `r N$cov_both$text` at both levels. Claims record a surgical correction in `r N$corr24$text` weighted episodes in 2024, and most patients with a correction package have no congenital code (@sec-data-checks).
+
+```{r}
+#| label: tbl-headline
+#| tbl-cap: "Headline figures of the paper"
+# Headline table: one line for each research question. Reads the register of numbers (R/10_numbers.R); writes nothing.
+tab(data.frame(
+  Indicator = c("Patients served in 2024 and in 2015 (weighted)", "Annual rate of patients served per 100,000 JKN members, 2024 and 2015",
+                "Patients of the cohort, 2015 to 2024 (sample and weighted)", "Patients seen in hospital only, in primary care only and at both levels",
+                "Patients whose first claim falls before the first birthday, and at 16 years or more (of patients with a recorded age)",
+                "Correction episodes in 2024 (weighted) and correction rate per million members",
+                "Patients with a heart defect, and with a cleft, with a recorded correction",
+                "Hospital claims with a referral link to primary care in 2024",
+                "Inpatient case fatality: all groups, chromosomal group and heart group",
+                "Hospital patients with heart failure, and with two or more of five other diseases",
+                "Verified amount of hospital claims in 2024 and from 2015 to 2024",
+                "Share of the verified amount carried by the costliest 10% of the patients",
+                "Correction rate per 100,000 members: non-subsidised against subsidised segments"),
+  Value = c(paste0(N$y24$text, " and ", N$y15$text), paste0(N$rate24$text, " and ", N$rate15$text), paste0(N$n_pat$text, " and ", N$wt_pat$text),
+            paste0(N$cov_fkrtl_only$text, ", ", N$cov_fktp_only$text, " and ", N$cov_both$text), paste0(N$neo_inf$text, " and ", N$late$text),
+            paste0(N$corr24$text, " and ", N$corr_rate24$text), paste0(N$cov_chd$text, " and ", N$cov_cleft$text), N$ref24$text,
+            paste0(N$cfr_all$text, ", ", N$cfr_chrom$text, " and ", N$cfr_chd$text), paste0(N$hf$text, " and ", N$cc2plus$text),
+            paste0("IDR ", N$cost24$text, " billion and IDR ", N$cost_all$text, " billion"), N$par10$text,
+            paste0(N$icl_nonpbi$text, " against ", N$icl_pbi$text)),
+  check.names = FALSE))
+```
+
+*Note.* Each patient counts once per year or once in the cohort. PSTV15 is the weight, and the amounts are nominal. The verified amount is the amount of hospital claims verified by BPJS Kesehatan (FKL48). The correction counts include patients whose claims record a correction package and no congenital code. *Source:* BPJS Kesehatan Sample Data, regular sample, 2015-2024; ARC analysis.
+
+## RQ1: How many patients does JKN serve, and how has the number changed? {#sec-rq1}
+
+### The patients counted {#sec-rq1-cohort}
+
+**The cohort contains `r N$n_pat$text` patients in the sample, identified through diagnosis fields in hospital and primary-care claims and through correction packages.** Of `r N$n_members$text` members in the sample, `r N$n_any_fkrtl$text` had a hospital claim. Hospital claims carried a Q00 to Q99 code for `r N$n_q_hosp$text` patients, compared with `r N$n_fktp_pts$text` patients in primary-care claims (@tbl-cohort). A correction package alone identified a further `r N$noq_pts$text` patients, so the cohort of `r N$n_pat$text` exceeds the number of patients with a congenital code in hospital claims alone.
+
+```{r}
+#| label: tbl-cohort
+#| tbl-cap: "Selection of the cohort, from the members of the sample to the patients with a congenital anomaly. Unit: patients in the sample"
+# Table 0.1: cohort flow from sample members to the analytic cohort. Reads A$cohort_flow; adds sheet F1_cohort_flow to outputs/tables.
+cf <- A$cohort_flow
+flow <- data.frame(
+  step = c("Regular-sample members (denominator)",
+           "Have >=1 FKRTL claim (any)",
+           "FKRTL congenital-anomaly patients (Q00-Q99)",
+           "FKTP congenital patients (FKP15 Q)",
+           "Patients with a surgical correction (INA-CBG)",
+           "Analytic cohort (congenital, FKTP+FKRTL)"),
+  n = c(cf$member_cohort, cf$any_fkrtl_claim, cf$cong_dx_pts, cf$fktp_cong_pts, cf$surg_pts, cf$analytic_cohort))
+showtab(flow, NULL, "F1_cohort_flow")
+```
+
+*Note.* The steps overlap, so the numbers do not add up to the cohort. *Source:* BPJS Kesehatan Sample Data, regular sample, 2015-2024.
+
+### Patients served each year {#sec-rq1-trend}
+
+**The weighted number of patients served rose `r N$fold$text`-fold from 2015 to 2024, with a fall in 2020.** The weighted count was `r N$y15$text` in 2015, reached `r N$y17$text` in 2017, fell to `r N$y20$text` in 2020, then rose to `r N$y22$text` in 2022, `r N$y23$text` in 2023 and `r N$y24$text` in 2024 (@fig-total). The regular sample counted `r N$raw15$text` patients in 2015 and `r N$raw24$text` in 2024.
+
+**The annual rate fell from `r N$rate15$text` to `r N$rate24$text` per 100,000 members, because JKN membership grew faster than the number of patients.** Membership rose from `r N$mem15$text` million in 2015 to `r N$mem24$text` million in 2024, a `r N$memfold$text`-fold rise against a `r N$fold$text`-fold rise in patients, so the rate fell to `r N$ratefold$text` of the 2015 rate (@fig-rate). The rate was `r N$rate20$text` in 2020 and `r N$rate21$text` in 2021 and has stayed between `r N$rate_lo$text` and `r N$rate_hi$text` since 2022. The rate measures patients served. The fall reflects faster growth in enrolment than in the use of congenital care recorded in claims. The burden of congenital anomalies is outside the measure.
+
+```{r}
+#| label: fig-rate
+#| fig-cap: "**The annual rate of patients served per 100,000 JKN members fell from 2015 to 2024, with a dip in 2020 and 2021.** Unit: weighted unique patients per 100,000 members of the year. The shaded years 2020 and 2021 fall in the COVID-19 pandemic. The rate counts care recorded in JKN and not the birth prevalence. Source: BPJS Kesehatan Sample Data, regular sample, 2015-2024; members of each year from the national social security council."
+#| fig-width: 8
+#| fig-height: 4
+# Pillar A, A.1: figure, served rate per 100,000 JKN members by year. Reads A$prev_year_total; writes outputs/tables/A1_served_prev_per100k.csv.
+pv <- A$prev_year_total |> mutate(rate=per100k(wt_pts,yr))
+addXL("A1_served_prev_per100k", pv)
+ggplot(pv, aes(yr, rate)) +
+  geom_line(color=NAVY, linewidth=1) + geom_point(color=NAVY, size=2.4) +
+  geom_text(aes(label=fmt(rate)), vjust=-0.9, size=3, color=NAVY, fontface="bold") +
+  annotate("rect", xmin=2019.6, xmax=2021.4, ymin=-Inf, ymax=Inf, alpha=.07, fill=RED) +
+  yrx() + scale_y_continuous(limits=c(0,NA), expand=expansion(mult=c(0,.12))) +
+  labs(x=NULL, y="Patients/100k members") + th()
+```
+
+```{r}
+#| label: fig-total
+#| fig-cap: "**The weighted number of patients served rose by about a sixth over the ten years, with a fall in 2020.** Unit: weighted unique patients with a claim in each year. Source: BPJS Kesehatan Sample Data, regular sample, 2015-2024; weighted by PSTV15."
+#| fig-width: 8
+#| fig-height: 4
+# Pillar A, A.1: figure, weighted congenital-anomaly patients per year. Reads A$prev_year_total; writes nothing (the table is the one of the previous figure).
+pv2 <- A$prev_year_total
+ggplot(pv2, aes(yr, wt_pts)) + geom_col(fill=BLUE, width=.66) +
+  geom_text(aes(label=fmt(wt_pts)), vjust=-0.5, size=2.7, color=NAVY) +
+  yrx() + scale_y_continuous(labels=label_number(scale=1e-3, suffix="k"), expand=expansion(mult=c(0,.12))) +
+  labs(x=NULL, y="Patients (weighted)") + th()
+```
+
+### Patients who stayed in the sample {#sec-rq1-stable}
+
+**The stable group of patients follows the pattern of all patients, and the group is small.** The group comprises `r N$stable_n$text` patients in the sample, recorded by 2016 and again in 2023 or later. The weighted count rose from `r N$stab15$text` in 2015 to `r N$stab24$text` in 2024, a rise of `r N$stab_rise$text` against `r N$all_rise$text` for all patients, while the group rate fell from `r N$stab_rate15$text` to `r N$stab_rate24$text` per 100,000 members (@fig-stable). The group excludes patients who entered the claims later, so the comparison checks whether new entries alone explain the trend. The group is too small to answer the question with confidence.
+
+```{r}
+#| label: fig-stable
+#| fig-cap: "**The stable group of patients follows the pattern of all patients, with a fall of the rate per 100,000 members.** Unit: weighted unique patients per 100,000 members of the year, for patients first recorded by 2016 and recorded again in 2023 or later. Source: BPJS Kesehatan Sample Data, regular sample, 2015-2024; weighted by PSTV15."
+#| fig-width: 8
+#| fig-height: 4
+# Pillar A, A.1: figure, rate in the stable group (entered 2016 or earlier, retained 2023 or later). Reads A$stable_n, A$stable_prev; writes outputs/tables/A2_stable_cohort.csv.
+stab <- A$stable_prev |> mutate(rate=per100k(wt_pts,yr))
+addXL("A2_stable_cohort", stab)
+ggplot(stab, aes(yr, rate)) + geom_line(color=PURPLE, linewidth=1) + geom_point(color=PURPLE, size=2.2) +
+  yrx() + scale_y_continuous(limits=c(0,NA), expand=expansion(mult=c(0,.12))) +
+  labs(x=NULL, y="Patients/100k") + th()
+```
+
+## RQ2: Who are the patients? {#sec-rq2}
+
+### Diagnostic groups {#sec-rq2-groups}
+
+**Most patients carry a code outside the four focus groups, and congenital heart disease is the largest focus group.** Other congenital anomalies account for `r N$grp_other$text` of weighted patients, compared with `r N$grp_chd$text` for congenital heart disease, `r N$grp_dig$text` for the digestive tract and abdominal wall, `r N$grp_ntd$text` for neural tube defects and anomalies of the central nervous system, `r N$grp_chrom$text` for chromosomal anomalies and `r N$grp_cleft$text` for cleft lip and palate (@fig-groups). The other-anomalies group combines unlike codes, including ear, limb and skin anomalies, and includes the `r N$noq_pct_w$text` of weighted patients with no congenital code.
+
+```{r}
+#| label: fig-groups
+#| fig-cap: "**Other congenital anomalies form the largest group, and congenital heart disease the largest of the focus groups.** Unit: weighted unique patients, each patient in one group by the order of priority of @sec-data-defs, with the share of all patients. The group of other anomalies absorbs the codes outside the focus groups and the patients with a correction package and no congenital code. Source: BPJS Kesehatan Sample Data, regular sample, 2015-2024; weighted by PSTV15."
+#| fig-width: 8
+#| fig-height: 4
+# Pillar A, A.2: figure, diagnostic groups (weighted patients). Reads A$strata_patient; writes outputs/tables/A2_diagnostic_subgroups.csv.
+sp <- A$strata_patient |> mutate(grp=fct_reorder(grp, weighted))
+addXL("A2_diagnostic_subgroups", sp)
+ggplot(sp, aes(weighted, grp, fill=grp)) + geom_col(width=.72, show.legend=FALSE) +
+  geom_text(aes(label=paste0(fmt(weighted)," (",pct_w,"%)")), hjust=-0.03, size=3, color=NAVY) +
+  scale_fill_manual(values=setNames(COLS7, levels(sp$grp))) +
+  scale_x_continuous(labels=label_number(scale=1e-3, suffix="k"), expand=expansion(mult=c(0,.24))) +
+  labs(x="Patients (weighted)", y=NULL) + th()
+```
+
+### Age, sex, segment and ward class {#sec-rq2-profile}
+
+**The patients are much younger than JKN members, and subsidised segments hold a smaller share of patients than of members (H1).** Patients younger than 15 years make up `r N$u15_pat$text` of weighted patients against `r N$u15_mem$text` of members. Infants younger than 1 year make up `r N$u1_pat$text` of patients against `r N$u1_mem$text` of members (@tbl-table1). The two subsidised segments represent `r N$pbi_pat$text` of patients and `r N$pbi_mem$text` of members, while the self-paying segment represents `r N$pbpu_pat$text` of patients and `r N$pbpu_mem$text` of members. Java has `r N$java_pat$text` of patients and `r N$java_mem$text` of members.
+
+```{r}
+#| label: tbl-table1
+#| tbl-cap: "Characteristics of the patients in primary care, in hospital and overall, and of all members. Unit: per cent of weighted patients in each column. The column General population is the weighted sample of all members."
+# Table 1: characteristics of the patients (FKTP, FKRTL, overall) against the general JKN population, column %. Reads A$table1, A$table1_n; writes outputs/tables/Table1_characteristics.csv.
+t1 <- A$table1; t1n <- A$table1_n
+addXL("Table1_characteristics", t1)
+gt::gt(t1, groupname_col="char") |>
+  gt::cols_label(level="Characteristic", FKTP="FKTP", FKRTL="FKRTL",
+                 Overall="Overall", GeneralPop="General population") |>
+  gt::fmt_number(columns=c(FKTP,FKRTL,Overall,GeneralPop), decimals=1) |>
+  gt::sub_missing(columns=everything(), missing_text="-") |> gfmt()
+```
+
+*Note.* Weighted patients: FKTP `r N$t1_fktp$text`, FKRTL `r N$t1_fkrtl$text`, overall `r N$t1_all$text`; weighted members `r N$t1_gen$text`. The group of other congenital anomalies is a heterogeneous residual of many unlike codes and not a single clinical entity. *Source:* BPJS Kesehatan Sample Data, regular sample, 2015-2024; weighted by PSTV15.
+
+### Age and sex {#sec-rq2-agesex}
+
+**Boys outnumber girls among young patients, and the patients include many children.** The regular sample includes `r N$n_male$text` male and `r N$n_female$text` female patients, while `r N$paed_pct$text` of weighted patients with a recorded age are younger than 18 years (@fig-pyramid). Age means age at first claim for the anomaly, so the pattern describes who reached JKN without identifying who was born with an anomaly.
+
+```{r}
+#| label: fig-pyramid
+#| fig-cap: "**The patients are concentrated in the young age groups, with the first claim often made in adulthood.** Unit: weighted unique patients by age group at the first claim and sex, men to the left and women to the right. The age is the age at the first claim, not the age at birth. Source: BPJS Kesehatan Sample Data, regular sample, 2015-2024; weighted by PSTV15."
+#| fig-width: 8
+#| fig-height: 4
+# Pillar A, A.2: figure, age-sex structure of the patients (age at first JKN claim). Reads pt; writes outputs/tables/A3_age_sex.csv.
+asx <- pt |> filter(!is.na(age_kat), sex_lab %in% c("Laki-laki","Perempuan","Male","Female")) |>
+  count(age_kat, sex_lab, wt=w, name="wt")
+addXL("A3_age_sex", asx)
+asx <- asx |> mutate(wt2=ifelse(grepl("^L|^Male",sex_lab), -wt, wt))
+ggplot(asx, aes(wt2, age_kat, fill=sex_lab)) + geom_col(width=.7) +
+  scale_fill_manual(values=setNames(c(BLUE,RED), c("Male","Female")), name=NULL) +
+  scale_x_continuous(labels=function(x) fmt(abs(x))) +
+  labs(x="Patients (weighted)", y=NULL) + th()
+```
+
+### Age at the first claim {#sec-rq2-agepres}
+
+**Only a small share of patients first reach JKN for the anomaly in the first year of life, and most first reach JKN at 16 years or more (H2).** Among patients with a recorded age, `r N$neonatal$text` made the first claim as a neonate and `r N$neo_inf$text` before the first birthday, while `r N$late$text` made the first claim at 16 years or more; the median age at the first claim is `r N$med_age$text` years (@fig-agepres). The cleft group has a larger share of neonates and infants than the heart group, `r N$cleft_neo$text` against `r N$chd_neo$text`, while the heart group has a larger share of patients aged 16 years or more (@tbl-agegroups).
+
+The claims cannot explain why the first claim comes late. A mild defect, a defect found late, a gap in early detection and an adult's first enrolment in JKN are all possible, and the claims cannot distinguish among the three. The finding agrees with the national referral centre's reported mean age of 28 years at surgery for adults with a congenital heart defect [@wilamarta2011]. The comparison shows similar ages, but the two sources do not measure the same patients.
+
+```{r}
+#| label: fig-agepres
+#| fig-cap: "**Most patients make the first claim for the anomaly at 16 years or more, and few make the first claim in the first year of life.** Unit: weighted unique patients with a recorded age, by age band at the first claim, with the share of patients. The age at the first claim is not the age at birth. Source: BPJS Kesehatan Sample Data, regular sample, 2015-2024; weighted by PSTV15."
+#| fig-width: 8
+#| fig-height: 4
+# Pillar F, F.1: figure, age at the first JKN claim for the anomaly. Reads A$age_presentation; writes outputs/tables/F1_age_at_presentation.csv.
+ap <- A$age_presentation |> mutate(pres_band=factor(pres_band, levels=A$age_presentation$pres_band))
+addXL("F1_age_at_presentation", ap)
+ns <- A$neonatal_share; apm <- A$age_presentation_median
+ggplot(ap, aes(pres_band, wt_pts, fill=pres_band)) + geom_col(width=.7, show.legend=FALSE) +
+  geom_text(aes(label=paste0(fmt(wt_pts)," (",pct,"%)")), vjust=-0.5, size=3, color=NAVY) +
+  scale_fill_manual(values=c(NAVY,BLUE,TEAL,AMBER,GREY)) +
+  scale_y_continuous(labels=label_number(scale=1e-3,suffix="k"), expand=expansion(mult=c(0,.16))) +
+  labs(x=NULL, y="Patients (weighted)") + th() +
+  theme(axis.text.x=element_text(angle=15, hjust=1))
+```
+
+```{r}
+#| label: tbl-agegroups
+#| tbl-cap: "Age at the first claim in the heart group and in the cleft group. Unit: per cent of weighted patients of the group (row per cent)."
+# Pillar F, F.1: table, age-at-presentation distribution by diagnostic group (row %). Reads A$age_presentation_grp; writes outputs/tables/F1b_age_by_subgroup.csv.
+apg <- A$age_presentation_grp |> filter(grp %in% (A$age_presentation_grp$grp)[1:6]) |>
+  select(grp, pres_band, pct) |> tidyr::pivot_wider(names_from=pres_band, values_from=pct, values_fill=0)
+showtab(apg, NULL, "F1b_age_by_subgroup")
+```
+
+*Note.* The table shows the heart group and the cleft group. *Source:* BPJS Kesehatan Sample Data, regular sample, 2015-2024; weighted by PSTV15.
+
+## RQ3: Where do the patients live, and where are the patients registered? {#sec-rq3}
+
+### Islands and provinces {#sec-rq3-geo}
+
+**Java and Sumatra hold most patients, and Jawa Barat alone holds a fifth of patients (H1).** Java accounts for `r N$isl_java$text` of weighted patients with a known island and Sumatra for `r N$isl_sum$text`, so together the islands account for `r N$isl_two$text` (@fig-island). Jawa Barat has the most patients, at `r N$prov1$text` of weighted patients, followed by Jawa Tengah at `r N$prov2$text`, Jawa Timur at `r N$prov3$text` and DKI Jakarta at `r N$prov4$text` (@tbl-prov). The province is unknown for `r N$prov_unk_pct$text` of weighted patients.
+
+```{r}
+#| label: fig-island
+#| fig-cap: "**Java and Sumatra hold most of the patients.** Unit: weighted unique patients by island of residence, with the share of patients with a known island. Source: BPJS Kesehatan Sample Data, regular sample, 2015-2024; weighted by PSTV15."
+#| fig-width: 8
+#| fig-height: 4
+# Pillar A, A.3: figure, patients by island of residence. Reads A$geo_island; writes outputs/tables/A4_geo_island.csv (the companion table is in Appendix A.3).
+gi <- A$geo_island |> mutate(island=fct_reorder(island, wt_pts))
+addXL("A4_geo_island", A$geo_island)
+ggplot(gi, aes(wt_pts, island, fill=island)) + geom_col(show.legend=FALSE, width=.7) +
+  geom_text(aes(label=paste0(pct,"%")), hjust=-0.1, size=3, color=NAVY) +
+  scale_fill_manual(values=setNames(COLS7, levels(gi$island))) +
+  scale_x_continuous(labels=label_number(scale=1e-3,suffix="k"), expand=expansion(mult=c(0,.14))) +
+  labs(x="Patients (weighted)", y=NULL) + th()
+```
+
+```{r}
+#| label: tbl-prov
+#| tbl-cap: "The 12 provinces with the most patients. Unit: unique patients (weighted and sample), pooled over 2015 to 2024. The province of residence is the province of the member."
+# Pillar A, A.3: table of the 12 provinces with the most patients. Reads A$geo_prov; writes outputs/tables/A4_geo_prov.csv.
+gp <- A$geo_prov |> filter(prov_name!="Tidak diketahui", prov_name!="Unknown") |> head(12) |>
+  select(prov_name, island, raw_pts, wt_pts, pct)
+showtab(gp, NULL, "A4_geo_prov")
+```
+
+*Note.* The denominator covers all weighted patients, including patients with an unknown province. *Source:* BPJS Kesehatan Sample Data, regular sample, 2015-2024; weighted by PSTV15.
+
+### Residence and registered facility {#sec-rq3-registered}
+
+**Most patients are registered in the province and district where patients live.** Among `r N$mf_tot$text` patients with a recorded residence, `r N$mf_prov$text` are registered in the province of residence and `r N$mf_kab$text` in the district of residence (@tbl-mf). DKI Jakarta has the lowest district-registration share among provinces with a named code at `r N$mf_jkt$text`, while the two codes without a province name (99 and 98) show 0% (@tbl-mfprov).
+
+```{r}
+#| label: tbl-mf
+#| tbl-cap: "Residence against registered facility. Unit: patients (members) with a recorded residence, and per cent registered in the province and in the district of residence."
+# Pillar E: table, residence against registered facility. Reads A$mf_geo; writes outputs/tables/E1_member_facility.csv.
+mf <- A$mf_geo
+mfdf <- data.frame(metric=c("Congenital members (geo recorded)",
+                            "% registered facility same province",
+                            "% registered facility same district"),
+  value=c(fmt(mf$tot), paste0(mf$same_prov,"%"), paste0(mf$same_kab,"%")))
+showtab(mfdf, NULL, "E1_member_facility")
+```
+
+```{r}
+#| label: tbl-mfprov
+#| tbl-cap: "The 10 provinces with the lowest share of patients registered in the district of residence. Unit: members and per cent registered in the same district. The codes 99 and 98 carry no province name and show 0%."
+# Pillar E: table, 10 provinces with the lowest residence-facility match. Reads A$mf_geo_prov; writes outputs/tables/E2_out_of_district.csv.
+mfp <- A$mf_geo_prov |> arrange(pct_same_kab) |> head(10)
+showtab(mfp, NULL, "E2_out_of_district")
+```
+
+*Note.* The table uses the recorded province code. *Source:* BPJS Kesehatan Sample Data, regular sample, 2015-2024.
+
+### Rates by province {#sec-rq3-rates}
+
+**The proportion of members ever served is highest in DKI Jakarta and Aceh and lowest in Kalimantan Barat, Papua, Maluku and Kalimantan Tengah (H7).** The cumulative rate divides weighted patients over ten years by weighted members of the sample. The rate is `r N$srp_top1$text` per 100,000 members in DKI Jakarta and `r N$srp_top2$text` in Aceh, against `r N$srp_low$text` in Kalimantan Barat, `r N$srp_low2$text` in Papua, `r N$srp_low3$text` in Maluku and `r N$srp_low4$text` in Kalimantan Tengah (@tbl-provrate and @fig-map). The rates describe JKN use and the recording of diagnoses. Claims cannot separate burden from access to hospitals and to diagnosis.
+
+```{r}
+#| label: tbl-provrate
+#| tbl-cap: "Cumulative rate of patients served per 100,000 members by province: the six highest and the four lowest provinces. Unit: weighted unique patients and weighted members of the sample, 2015 to 2024. Provinces with fewer than 20 patients in the sample are not shown."
+# Pillar I, I.1: table, served rate per 100,000 members by province (highest and lowest). Reads A$served_rate_prov; writes outputs/tables/I2_served_rate_prov.csv.
+srp <- A$served_rate_prov |> filter(prov_name!="Tidak diketahui", prov_name!="Unknown", !suppressed) |>
+  select(prov_name, island, cong_wt, genpop_wt, rate_per100k) |> arrange(desc(rate_per100k))
+showtab(rbind(head(srp,6), tail(srp,4)), NULL, "I2_served_rate_prov")
+```
+
+*Note.* The rate is a cumulative proportion and not an annual rate. *Source:* BPJS Kesehatan Sample Data, regular sample, 2015-2024; weighted by PSTV15.
+
+```{r}
+#| label: fig-map
+#| fig-cap: "**The cumulative rate of patients served per 100,000 members varies about fourfold across provinces.** Unit: weighted unique patients per 100,000 weighted members of the province, 2015 to 2024. Provinces with fewer than 20 patients in the sample are suppressed, and the four provinces of Papua are shown together. The variation reflects access to care and to diagnosis as well as the burden. Source: BPJS Kesehatan Sample Data, regular sample, 2015-2024; boundaries of the 38 provinces."
+#| fig-width: 8
+#| fig-height: 4
+# Pillar I, I.1: province map of the served rate (map file also written to outputs/). Reads A$served_rate_prov and geo/; writes outputs/I_served_rate_map.svg and .png.
+srm <- A$served_rate_prov |> dplyr::filter(!grepl("diketahui|unknown", prov_name, ignore.case=TRUE), !suppressed)
+.m <- tryCatch({ source("R/arc_map.R")
+  arc_map(srm, region="prov_name", value="rate_per100k", level="province",
+          out=file.path(OUT_DIR, "I_served_rate_map"),
+          legend="per 100k", palette="burden", collapse_papua=TRUE) },
+  error=function(e) NULL)
+if (!is.null(.m)) {
+  print(.m$plot + labs())
+} else {
+  ggplot(head(srm,15), aes(rate_per100k, reorder(prov_name, rate_per100k))) + geom_col(fill=BLUE) +
+    labs(x="per 100k", y=NULL) + th()
+}
+```
+
+## RQ4: How often do the claims record a surgical correction? {#sec-rq4}
+
+### Corrections each year {#sec-rq4-volume}
+
+**The recorded corrections rose from `r N$corr17$text` weighted episodes in 2017 to `r N$corr24$text` in 2024, a rate of `r N$corr_rate24$text` per million members, with a fall in 2020 (H4).** The rate was `r N$corr_rate17$text` per million members in 2017, `r N$corr_rate20$text` in 2020 and `r N$corr_rate23$text` in 2023 (@fig-corrrate). The series starts in 2017, when claims first recorded package text. Cardiac surgery and catheterisation make up most episodes, accounting for `r N$chd_ep24$text` in 2024 compared with `r N$cleft_ep24$text` for cleft repair. Cleft repairs fell from `r N$cleft_ep18$text` weighted episodes in 2018 to `r N$cleft_ep24_n$text` in 2024 (@fig-proctype).
+
+**Four in five patients with a correction package have no congenital code, so recorded corrections include procedures that claims cannot link to a congenital defect.** Patients without a Q00 to Q99 code account for `r N$noq_ep24$text` of weighted correction episodes in 2024, and the share ranged from `r N$noq_ep_lo$text` to `r N$noq_ep_hi$text` from 2017 to 2024. Restricting the correction rate to patients with a congenital code would give a much lower rate than shown in @fig-corrrate. The figure shows the unrestricted rate, with the share reported separately ([Appendix A.4](#sec-app-checks)).
+
+```{r}
+#| label: fig-corrrate
+#| fig-cap: "**The recorded correction rate per million members rose to its highest value in 2024, with a fall in 2020.** Unit: weighted correction episodes per million JKN members of the year, 2017 to 2024. The rate includes patients whose claims carry a correction package and no congenital code. Source: BPJS Kesehatan Sample Data, regular sample, 2017-2024; members of each year from the national social security council."
+#| fig-width: 8
+#| fig-height: 4
+# Pillar A, A.4: figure, surgical-correction rate per million members, 2017-2024. Reads A$surg_vol_year; writes outputs/tables/A5_correction_rate.csv.
+sv <- A$surg_vol_year |> mutate(rate = permil(wt_episodes, yr))
+addXL("A5_correction_rate", sv)
+ggplot(sv, aes(yr, rate)) + geom_col(fill=TEAL, width=.66) +
+  geom_text(aes(label=fmt(rate)), vjust=-0.5, size=3, color=NAVY, fontface="bold") +
+  scale_x_continuous(breaks=2017:2024, labels=function(x) paste0("'",substr(x,3,4))) +
+  scale_y_continuous(limits=c(0,NA), expand=expansion(mult=c(0,.14))) +
+  labs(x=NULL, y="Corrections/million members") + th()
+```
+
+```{r}
+#| label: fig-proctype
+#| fig-cap: "**Cardiac surgery and catheterisation make up most of the recorded corrections, and cleft repair is much rarer.** Unit: weighted correction episodes by family of procedure, 2017 to 2024. Source: BPJS Kesehatan Sample Data, regular sample, 2017-2024; weighted by PSTV15."
+#| fig-width: 8
+#| fig-height: 4
+# Pillar A, A.4: figure, correction episodes by procedure family (cardiac vs cleft). Reads A$proc_type_year; writes outputs/tables/A5b_proc_type_year.csv.
+ptp <- A$proc_type_year
+addXL("A5b_proc_type_year", ptp)
+ggplot(ptp, aes(yr, wt_episodes, fill=proc_type)) + geom_col(position="stack", width=.7) +
+  scale_fill_manual(values=setNames(c(NAVY,AMBER),
+    c("Cardiac surgery/catheterisation (CHD)",
+      "Cleft lip/palate repair")), name=NULL) +
+  scale_x_continuous(breaks=2017:2024, labels=function(x) paste0("'",substr(x,3,4))) +
+  scale_y_continuous(expand=expansion(mult=c(0,.12))) +
+  labs(x=NULL, y="Episodes (weighted)") + th()
+```
+
+### Coverage of the correction {#sec-rq4-coverage}
+
+**A minority of patients with a heart defect or a cleft have a recorded correction (H4).** Of `r N$chd_n$text` patients coded Q20 to Q28, `r N$cov_chd$text` have a recorded correction, compared with `r N$cov_cleft$text` of `r N$cleft_n$text` patients coded Q35 to Q37 (@tbl-coverage). Among patients in the four major structural groups with a hospital claim, `r N$dx_op$text` had a correction. The median interval from the first diagnostic claim to the first correction was `r N$dx_days$text` days (@tbl-dxsurg). Coverage is a lower bound because the count misses packages without a heart or cleft label. Coverage does not show whether a patient needed an operation.
+
+```{r}
+#| label: tbl-coverage
+#| tbl-cap: "Share of patients with a heart defect or a cleft who have a recorded correction. Unit: unique patients in the sample."
+# Pillar A, A.4: table, share of congenital-heart and cleft patients recorded as operated. Reads A$corr_coverage; writes outputs/tables/A5c_correction_coverage.csv, A5c_correction_coverage_tab.csv.
+cc <- A$corr_coverage
+addXL("A5c_correction_coverage", cc)
+ccd <- cc |> transmute(subgroup, n_pts, n_operated, pct_operated=paste0(pct_operated,"%"))
+showtab(ccd, NULL, "A5c_correction_coverage_tab")
+```
+
+*Note.* The groups include patients seen only in primary care. *Source:* BPJS Kesehatan Sample Data, regular sample, 2015-2024.
+
+```{r}
+#| label: tbl-dxsurg
+#| tbl-cap: "Patients of the four major structural groups with a hospital claim: share with a recorded correction and interval from diagnosis to correction. Unit: unique patients in the sample, days."
+# Pillar A, A.5: table, major structural anomaly from diagnosis to correction. Reads A$dx_to_surgery; writes outputs/tables/A8_dx_to_correction.csv.
+ds <- A$dx_to_surgery
+dtab <- data.frame(
+  metric=c("Major structural anomaly (dx) patients served",
+           "Of whom operated",
+           "% operated",
+           "Median days dx -> correction"),
+  value=c(fmt(ds$n_cataract), fmt(ds$n_operated), paste0(ds$pct_operated,"%"), paste0(fmt(ds$median_days_dx_to_surg)," ","days")))
+showtab(dtab, NULL, "A8_dx_to_correction")
+```
+
+*Note.* The major structural groups are the heart, cleft, neural tube and digestive groups. *Source:* BPJS Kesehatan Sample Data, regular sample, 2017-2024.
+
+### Staged procedures and day cases {#sec-rq4-staged}
+
+**About one patient in eight with a correction has more than one correction episode, and few corrections are day cases.** Of `r N$n_surg$text` patients with a correction in the sample, `r N$staged_pct$text` had two or more episodes, or `r N$staged_n$text` patients (@fig-staged). The day-case share of corrections ranged from `r N$day_lo$text` to `r N$day_hi$text` from 2017 to 2024 and was `r N$day24$text` in 2024 (@fig-daycase). A day case is a correction claim in the outpatient setting. Claims cannot show whether a second episode was planned.
+
+```{r}
+#| label: fig-staged
+#| fig-cap: "**Most patients with a correction have a single episode, and about one in eight has two or more.** Unit: patients with a correction in the sample, by the number of correction episodes. Source: BPJS Kesehatan Sample Data, regular sample, 2017-2024."
+#| fig-width: 8
+#| fig-height: 4
+# Pillar A, A.5: figure, number of correction episodes per patient (staged procedures). Reads A$second_eye, A$second_eye_summary; writes outputs/tables/A6_staged_procedures.csv.
+se <- A$second_eye
+addXL("A6_staged_procedures", se)
+ggplot(se, aes(reorder(n_surgeries, ord), n_patients, fill=n_surgeries)) + geom_col(width=.66, show.legend=FALSE) +
+  geom_text(aes(label=paste0(fmt(n_patients)," (",pct,"%)")), vjust=-0.5, size=3, color=NAVY) +
+  scale_fill_manual(values=COLS7[1:nrow(se)]) +
+  scale_y_continuous(expand=expansion(mult=c(0,.14))) +
+  labs(x=NULL, y="Patients") + th()
+```
+
+```{r}
+#| label: fig-daycase
+#| fig-cap: "**Day cases are a small and variable share of the corrections.** Unit: per cent of correction claims done as day cases, 2017 to 2024. Source: BPJS Kesehatan Sample Data, regular sample, 2017-2024."
+#| fig-width: 8
+#| fig-height: 4
+# Pillar A, A.5: figure, day-case share of correction claims by year. Reads A$daycase_year; writes outputs/tables/A7_daycase_share.csv.
+dc <- A$daycase_year |> filter(raw_surg_claims>0)
+addXL("A7_daycase_share", dc)
+ggplot(dc, aes(yr, pct_daycase)) + geom_line(color=GREEN, linewidth=1) + geom_point(color=GREEN, size=2.3) +
+  geom_text(aes(label=paste0(pct_daycase,"%")), vjust=-0.9, size=3, color=NAVY, fontface="bold") +
+  scale_x_continuous(breaks=2017:2024, labels=function(x) paste0("'",substr(x,3,4))) +
+  scale_y_continuous(limits=c(0,100), expand=expansion(mult=c(0,.1))) +
+  labs(x=NULL, y="% day-case") + th()
+```
+
+## RQ5: Where is the care delivered? {#sec-rq5}
+
+### Primary care and hospital {#sec-rq5-levels}
+
+**Hospital claims cover most patients, and primary care alone records about a third of patients (H3).** Among weighted patients, `r N$cov_fkrtl_only$text` were seen only in hospital, `r N$cov_fktp_only$text` only in primary care and `r N$cov_both$text` at both levels, so `r N$cov_hosp_any$text` had at least one hospital contact (@fig-coverage). Other anomalies are the most frequent primary-care diagnoses, at `r N$fktp_other$text` of weighted patients with a primary-care code, followed by congenital heart disease at `r N$fktp_chd$text` (@tbl-fktpdx).
+
+```{r}
+#| label: fig-coverage
+#| fig-cap: "**Almost half of the patients were seen only in hospital, and more than a third only in primary care.** Unit: weighted unique patients by the level of care at which the patient was seen, with the share of patients. Source: BPJS Kesehatan Sample Data, regular sample, 2015-2024; weighted by PSTV15."
+#| fig-width: 8
+#| fig-height: 4
+# Pillar B, B.1: figure, patients seen at FKTP only, FKRTL only or both. Reads A$coverage; writes outputs/tables/B2_coverage.csv (the companion table is in Appendix A.3).
+cov <- A$coverage |> mutate(grpc=fct_reorder(grpc, wt))
+addXL("B2_coverage", A$coverage |> select(grpc, raw, wt, pct))
+ggplot(cov, aes(wt, grpc, fill=grpc)) + geom_col(show.legend=FALSE, width=.66) +
+  geom_text(aes(label=paste0(pct,"%")), hjust=-0.1, size=3, color=NAVY) +
+  scale_fill_manual(values=COLS7[1:nrow(cov)]) +
+  scale_x_continuous(labels=label_number(scale=1e-3,suffix="k"), expand=expansion(mult=c(0,.14))) +
+  labs(x="Patients (weighted)", y=NULL) + th()
+```
+
+```{r}
+#| label: tbl-fktpdx
+#| tbl-cap: "Congenital diagnoses recorded in primary care. Unit: unique primary-care patients (sample and weighted)."
+# Pillar B, B.2: table, congenital diagnoses recorded at FKTP. Reads A$fktp_dx; writes outputs/tables/B1_fktp_dx.csv.
+fd <- A$fktp_dx |> filter(!is.na(grp)) |> select(grp, raw, wt) |> arrange(desc(wt))
+showtab(fd, NULL, "B1_fktp_dx")
+```
+
+*Note.* The first code in priority order determines each patient's group. *Source:* BPJS Kesehatan Sample Data, regular sample, 2015-2024; weighted by PSTV15.
+
+### Setting and ownership of hospital care {#sec-rq5-setting}
+
+**Outpatient visits make up most hospital claims, and public hospitals hold most claims.** Of weighted hospital claims, `r N$set_out$text` are outpatient and `r N$set_inp$text` are inpatient, and public hospitals account for `r N$own_pub$text` of claims against `r N$own_priv$text` for private hospitals (@fig-setting and @tbl-owner). Hospital claims count services, and one patient may account for many claims.
+
+```{r}
+#| label: fig-setting
+#| fig-cap: "**Outpatient visits make up most of the hospital claims of the cohort.** Unit: weighted hospital claims of the case universe, by outpatient or inpatient setting. Source: BPJS Kesehatan Sample Data, regular sample, 2015-2024; weighted by PSTV15."
+#| fig-width: 8
+#| fig-height: 3.4
+# Pillar C, C.1: figure, FKRTL claims by outpatient and inpatient setting. Reads A$setting_split; writes outputs/tables/C1_setting.csv (the companion table is in Appendix A.3).
+ss <- A$setting_split |> mutate(setting=fct_reorder(setting, wt))
+addXL("C1_setting", A$setting_split)
+ggplot(ss, aes(wt, setting, fill=setting)) + geom_col(show.legend=FALSE, width=.6) +
+  geom_text(aes(label=fmt(wt)), hjust=-0.05, size=3, color=NAVY) +
+  scale_fill_manual(values=c(BLUE,NAVY)) +
+  scale_x_continuous(labels=label_number(scale=1e-3,suffix="k"), expand=expansion(mult=c(0,.16))) +
+  labs(x="Claims (weighted)", y=NULL) + th()
+```
+
+```{r}
+#| label: tbl-owner
+#| tbl-cap: "Ownership of the hospitals of the congenital hospital claims. Unit: claims (sample and weighted)."
+# Pillar C, C.3: table, facility ownership of the congenital FKRTL claims. Reads A$ownership; writes outputs/tables/C3_ownership.csv.
+showtab(A$ownership, NULL, "C3_ownership")
+```
+
+*Note.* The data record hospital ownership as public or private. *Source:* BPJS Kesehatan Sample Data, regular sample, 2015-2024; weighted by PSTV15.
+
+### Referral {#sec-rq5-referral}
+
+**About half of hospital claims carry a referral link to primary care from 2019, and almost a quarter of referrals cross a district border (H3).** The share of hospital claims with a referral link was `r N$ref18$text` in 2018, `r N$ref19$text` in 2019 and `r N$ref24$text` in 2024; the field was populated from 2018 (@fig-refrate). Of referral records, `r N$refr_hosp$text` name hospitals as the referring facility, `r N$refr_clinic$text` name primary-care clinics, `r N$refr_pusk$text` name Puskesmas and `r N$refr_gp$text` name general practitioners (@tbl-referrer). Among referral claims, `r N$refgeo_same$text` stayed in the district of residence, `r N$refgeo_cross$text` crossed a district border within the province and `r N$refgeo_prov$text` crossed a province border (@tbl-refgeo).
+
+```{r}
+#| label: fig-refrate
+#| fig-cap: "**About half of the hospital claims carry a referral link to primary care from 2019.** Unit: per cent of hospital claims with a referral link from a primary-care facility (field FKP02), 2018 to 2023. The field is populated from about 2018. Source: BPJS Kesehatan Sample Data, regular sample, 2018-2023."
+#| fig-width: 8
+#| fig-height: 4
+# Pillar D, D.0: figure, share of FKRTL claims with an FKTP referral link (FKP02, 2018-2023). Reads A$referral_rate_year; writes outputs/tables/D1_referral_rate.csv.
+rr <- A$referral_rate_year |> filter(yr>=2018, yr<=2023)
+addXL("D1_referral_rate", A$referral_rate_year)
+ggplot(rr, aes(yr, pct_via_fktp)) + geom_col(fill=TEAL, width=.62) +
+  geom_text(aes(label=paste0(pct_via_fktp,"%")), vjust=-0.5, size=3, color=NAVY) +
+  scale_x_continuous(breaks=2018:2023, labels=function(x) paste0("'",substr(x,3,4))) +
+  scale_y_continuous(limits=c(0,100), expand=expansion(mult=c(0,.1))) +
+  labs(x=NULL, y="% via FKTP") + th()
+```
+
+```{r}
+#| label: tbl-referrer
+#| tbl-cap: "Type of the referring facility of the hospital claims. Unit: referral records (sample) and per cent."
+# Pillar D, D.1: table, referrer type of the congenital FKRTL claims. Reads A$referrer_type; writes outputs/tables/D2_referrer.csv.
+rt <- A$referrer_type |> filter(raw>=50) |> head(8) |> select(perujuk, raw, pct)
+showtab(rt, NULL, "D2_referrer")
+```
+
+*Note.* The table shows only types with at least 50 records. *Source:* BPJS Kesehatan Sample Data, regular sample, 2015-2024.
+
+```{r}
+#| label: tbl-refgeo
+#| tbl-cap: "Geography of the referral: same district, other district of the province and other province. Unit: referral claims (sample) and per cent."
+# Pillar D, D.2: table, referral geography (same district, cross-district, cross-province). Reads A$referral_geo; writes outputs/tables/D3_referral_geo.csv.
+rg <- A$referral_geo
+rgdf <- data.frame(kategori=c("Same district", "Cross-district (same province)", "Cross-province"),
+  n=c(rg$same_kab, rg$cross_kab, rg$cross_prov),
+  pct=round(100*c(rg$same_kab, rg$cross_kab, rg$cross_prov)/rg$tot,1))
+showtab(rgdf, NULL, "D3_referral_geo")
+```
+
+*Note.* Referral claims are hospital claims with a recorded referring facility. *Source:* BPJS Kesehatan Sample Data, regular sample, 2015-2024.
+
+## RQ6: What do the claims show about the stay, the deaths and the other diseases? {#sec-rq6}
+
+### Length of stay {#sec-rq6-los}
+
+**The median stay for an inpatient correction is two days, and congenital admissions stay longest in class A hospitals.** For inpatient corrections in the case universe, stays averaged `r N$los_mean$text` days, with a median of `r N$los_med$text` days and a 90th percentile of `r N$los_p90$text` days (@tbl-los-corr). The mean stay for inpatient congenital episodes was `r N$los_a$text` days in class A hospitals against `r N$los_d$text` days in class D hospitals (@tbl-los-class).
+
+```{r}
+#| label: tbl-los-corr
+#| tbl-cap: "Length of stay of the inpatient correction episodes. Unit: inpatient episodes in the sample, days."
+# Pillar C, C.2: table, length of stay of inpatient correction. Reads A$surg_los; writes outputs/tables/C2_surg_los.csv.
+sl <- A$surg_los
+losdf <- data.frame(metric=c("N (inpatient)", "Mean LOS (days)", "Median LOS", "P90 LOS"),
+  value=c(fmt(sl$n_inp), sl$mean_los, sl$median_los, sl$p90_los))
+showtab(losdf, NULL, "C2_surg_los")
+```
+
+```{r}
+#| label: tbl-los-class
+#| tbl-cap: "Length of stay of the inpatient congenital episodes by class of hospital. Unit: inpatient episodes in the sample, days."
+# Pillar C, C.2: table, congenital inpatient stays by hospital class. Reads A$los_class; writes outputs/tables/C2_los_class.csv.
+lc <- A$los_class |> filter(n_inp>=20)
+showtab(lc, NULL, "C2_los_class")
+```
+
+*Note.* The stay is the discharge date less the admission date. *Source:* BPJS Kesehatan Sample Data, regular sample, 2015-2024.
+
+### Deaths in hospital {#sec-rq6-deaths}
+
+**The inpatient case fatality is highest in the chromosomal group and lowest in the cleft group (H5).** Case fatality is `r N$cfr_all$text` across all inpatient episodes and `r N$cfr_paed$text` among episodes for children younger than 18 years (@tbl-mort). The case fatality is `r N$cfr_chrom$text` in the chromosomal group, `r N$cfr_ntd$text` in the neural tube group, `r N$cfr_chd$text` in the heart group, `r N$cfr_dig$text` in the digestive group and `r N$cfr_cleft$text` in the cleft group (@fig-cfr). The membership file records a year of death for `r N$deaths_pstv18$text` patients (`r N$deaths_crude$text` of the cohort). The figure is a lower bound because the membership file records the year of death for only some years.
+
+```{r}
+#| label: fig-cfr
+#| fig-cap: "**The inpatient case fatality is highest for chromosomal anomalies and lowest for clefts.** Unit: per cent of inpatient episodes with death at discharge, by diagnostic group, with the number of deaths and of episodes in the sample. Source: BPJS Kesehatan Sample Data, regular sample, 2015-2024."
+#| fig-width: 8
+#| fig-height: 4
+# Pillar F, F.2: figure, inpatient case-fatality by group. Reads A$cfr_subgroup; writes outputs/tables/F2_cfr_by_subgroup.csv.
+cs <- A$cfr_subgroup |> filter(grank<=6) |> mutate(grp=fct_reorder(grp, cfr_pct))
+addXL("F2_cfr_by_subgroup", A$cfr_subgroup |> filter(grank<=6) |> select(grp,n_inp,n_death,cfr_pct))
+ggplot(cs, aes(cfr_pct, grp, fill=cfr_pct)) + geom_col(width=.66, show.legend=FALSE) +
+  geom_text(aes(label=paste0(cfr_pct,"% (",fmt(n_death),"/",fmt(n_inp),")")), hjust=-0.05, size=3, color=NAVY, fontface="bold") +
+  scale_fill_gradient(low=AMBER, high=RED) +
+  scale_x_continuous(expand=expansion(mult=c(0,.25))) +
+  labs(x="Inpatient CFR (%)", y=NULL) + th()
+```
+
+```{r}
+#| label: tbl-mort
+#| tbl-cap: "Recorded deaths and inpatient case fatality. Unit: unique patients and inpatient episodes."
+# Pillar F, F.3: table, recorded deaths and inpatient case fatality (overall and paediatric). Reads A$mort_overall, A$cfr_inp, A$cfr_paed; writes outputs/tables/F3_mortality.csv.
+mo <- A$mort_overall; cfr <- A$cfr_inp; cfrp <- A$cfr_paed
+modf <- data.frame(metric=c("Recorded deaths (PSTV18, all-cause)",
+                            "% cohort (crude)",
+                            "Congenital inpatient CFR, overall (FKL14=3)",
+                            "Paediatric (<18 y) inpatient CFR"),
+  value=c(fmt(mo$deaths_pstv18), paste0(mo$crude_pct,"%"), sprintf("%.2f%%", cfr$cfr_pct), sprintf("%.2f%%", cfrp$cfr_pct)))
+showtab(modf, NULL, "F3_mortality")
+```
+
+*Note.* A death at discharge is recorded only for deaths in hospital, so deaths at home and before referral are not captured. *Source:* BPJS Kesehatan Sample Data, regular sample, 2015-2024.
+
+### Continuity of care {#sec-rq6-continuity}
+
+**The median interval between two hospital contacts is short, and few intervals exceed a year.** For two hospital visits by the same patient, the median interval is `r N$gap_med$text` days, and `r N$gap_365$text` of intervals exceed 365 days (@tbl-cont). The interval is a proxy for follow-up. Claims cannot show whether a patient needed the visits.
+
+```{r}
+#| label: tbl-cont
+#| tbl-cap: "Continuity of care: the interval between hospital visits. Unit: visit intervals."
+# Pillar F, F.4: table, visit continuity (interval between hospital visits). Reads A$visit_gap; writes outputs/tables/F4_continuity.csv.
+vg <- A$visit_gap
+vgdf <- data.frame(metric=c("Median interval between congenital FKRTL visits (days)",
+                            "% intervals > 365 days (long gap)"),
+  value=c(fmt(vg$median_gap), paste0(vg$pct_gap_gt365,"%")))
+showtab(vgdf, NULL, "F4_continuity")
+```
+
+*Note.* The analysis counts intervals for patients with at least two hospital visits. *Source:* BPJS Kesehatan Sample Data, regular sample, 2015-2024.
+
+### Other diseases of the patients {#sec-rq6-comorbidity}
+
+**Heart failure and pneumonia are the most frequent other diseases among the patients with a hospital claim, and most of the hospital patients carry none of five counted diseases.** Claims record heart failure for `r N$hf$text` of the `r N$n_hosp_pts$text` hospital patients and pneumonia for `r N$pneum$text`, followed by anaemia with `r N$anaemia$text`, malnutrition with `r N$malnut$text`, prematurity with `r N$premie$text`, epilepsy with `r N$epil$text`, sepsis with `r N$sepsis$text` and multiple anomalies with `r N$multi$text` (@fig-comorb). Claims record none of the five counted diseases for `r N$cc0$text` of hospital patients, one for `r N$cc1$text`, two for `r N$cc2$text` and three or more for `r N$cc3_new$text` (@tbl-comorbcount). The conditions are read from two diagnosis fields of the hospital claims, and the shares are lower bounds, most of all for 2015 and 2016.
+
+```{r}
+#| label: fig-comorb
+#| fig-cap: "**Heart failure and pneumonia are the most frequent recorded diseases next to the anomaly.** Unit: per cent of the unique patients with a hospital claim (sample N in the note). The diseases are read from the hospital diagnosis fields FKL15A and SDX. Source: BPJS Kesehatan Sample Data, regular sample, 2015-2024."
+#| fig-width: 8
+#| fig-height: 4
+# Pillar G, G.1: figure, main comorbidities as a share of the patients with a hospital claim. Reads A$comorbid and A$n_hosp_pts; writes outputs/tables/G1_comorbidity.csv (the companion table is in Appendix A.3).
+cm <- A$comorbid |> mutate(komorbid=fct_reorder(komorbid, n_pts))
+addXL("G1_comorbidity", A$comorbid)
+ggplot(cm, aes(pct, komorbid)) + geom_col(fill=NAVY, width=.66) +
+  geom_text(aes(label=paste0(pct,"%")), hjust=-0.1, size=3, color=NAVY, fontface="bold") +
+  scale_x_continuous(expand=expansion(mult=c(0,.14))) +
+  labs(x="% of patients with a hospital claim", y=NULL) + th()
+```
+
+*Note.* The sample includes `r N$n_hosp_pts$text` patients with a hospital claim. The `r N$n_no_hosp$text` patients seen only in primary care have no hospital diagnosis field and are outside the denominator.
+
+```{r}
+#| label: tbl-comorbcount
+#| tbl-cap: "Number of the five counted diseases per patient with a hospital claim. Unit: unique patients with a hospital claim in the sample."
+# Pillar G, G.2: table, number of comorbidities per patient, recomputed from the raw hospital rows (data/hospital_claims.rds). Reads A$comorbid_count; writes outputs/tables/G2_comorbid_count.csv.
+showtab(A$comorbid_count, NULL, "G2_comorbid_count")
+```
+
+*Note.* The five counted diseases are prematurity (P07), pneumonia (J12 to J18), heart failure (I50), malnutrition (E40 to E46) and multiple anomalies (Q89); sepsis, anaemia and epilepsy are not counted. A missing diagnosis field counts as no diagnosis. *Source:* BPJS Kesehatan Sample Data, regular sample, 2015-2024.
+
+## RQ7: What do the claims cost JKN, and how concentrated is the spending? {#sec-rq7}
+
+### Spending by year {#sec-rq7-trend}
+
+**The verified amount of hospital claims for the cohort reached IDR `r N$cost24$text` billion in 2024, and IDR `r N$corr_cost24$text` billion went to corrections (H6).** The verified amount of all hospital claims in the case universe was IDR `r N$cost_all$text` billion from 2015 to 2024, with corrections accounting for IDR `r N$corr_cost_all$text` billion, a share of `r N$corr_cost_share$text` (@fig-cost). The 2024 amount is `r N$cost_fold$text` times the 2015 amount. In 2024, the mean cost per correction episode was IDR `r N$ep_mean24$text` million and the median was IDR `r N$ep_med24$text` million. The mean exceeds the median by a factor of `r N$ep_ratio$text` because a few expensive episodes raise the mean (@tbl-perep). Spending includes claims for patients without a congenital code ([Appendix A.4](#sec-app-checks)).
+
+```{r}
+#| label: fig-cost
+#| fig-cap: "**The verified amount of the hospital claims of the cohort rose from 2015 to 2024, and corrections account for a large part of the amount from 2017.** Unit: IDR billion, weighted, verified amount (FKL48), current rupiah. Corrections can be identified from 2017 only. Source: BPJS Kesehatan Sample Data, regular sample, 2015-2024; weighted by PSTV15."
+#| fig-width: 8
+#| fig-height: 4
+# Pillar H, H.1: figure, JKN spend on all congenital care and on surgical correction by year. Reads A$surg_cost_year; writes outputs/tables/H1_cost_year.csv.
+cy <- A$surg_cost_year
+addXL("H1_cost_year", cy)
+cyl <- cy |> select(yr, surg_bil, all_eye_bil) |> tidyr::pivot_longer(-yr)
+cyl$name <- ifelse(cyl$name=="surg_bil", "Surgical correction", "All congenital")
+ggplot(cyl, aes(yr, value, fill=name)) + geom_col(position="dodge", width=.7) +
+  scale_fill_manual(values=c(NAVY,TEAL), name=NULL) +
+  scale_x_continuous(breaks=2015:2024, labels=function(x) paste0("'",substr(x,3,4))) +
+  scale_y_continuous(expand=expansion(mult=c(0,.1))) +
+  labs(x=NULL, y="IDR billion") + th()
+```
+
+```{r}
+#| label: tbl-perep
+#| tbl-cap: "Cost of a correction episode by year. Unit: correction episodes in the sample, rupiah per episode (verified amount)."
+# Pillar H, H.1: table, cost per correction episode by year. Reads A$surg_cost_per_ep; writes outputs/tables/H5_cost_per_episode.csv.
+sce <- A$surg_cost_per_ep |> select(yr, n_episodes, mean_cost_per_ep, median_cost_per_ep)
+showtab(sce, NULL, "H5_cost_per_episode")
+```
+
+*Note.* The cost is the verified amount (FKL48) in current rupiah. *Source:* BPJS Kesehatan Sample Data, regular sample, 2017-2024.
+
+### Spending by category and concentration {#sec-rq7-concentration}
+
+**Admissions carry most of the verified amount, and the costliest tenth of the patients carries three fifths of the amount (H6).** Admissions for the anomaly without a correction account for `r N$cat_inp$text` of the verified amount and admissions with a correction for `r N$cat_corr_inp$text`, while outpatient visits account for `r N$cat_out$text` and day-case corrections for `r N$cat_day$text` (@tbl-costcat). The costliest 1 per cent of patients accounts for `r N$par1$text` of the amount, the costliest 5 per cent for `r N$par5$text`, the costliest 10 per cent for `r N$par10$text` and the costliest 20 per cent for `r N$par20$text` (@fig-pareto). Spending is highest for catheterisation and cardiothoracic procedure packages, led by catheterisation of mild severity at IDR `r N$cbg1$text` billion (@tbl-cbg).
+
+```{r}
+#| label: tbl-costcat
+#| tbl-cap: "Verified amount by category of service. Unit: claims in the sample, billion rupiah (weighted) and rupiah per claim."
+# Pillar H, H.2: table, cost by service category. Reads A$cost_setting; writes outputs/tables/H2_cost_setting.csv.
+showtab(A$cost_setting, NULL, "H2_cost_setting")
+```
+
+*Note.* The cost is the verified amount (FKL48). *Source:* BPJS Kesehatan Sample Data, regular sample, 2015-2024; weighted by PSTV15.
+
+```{r}
+#| label: fig-pareto
+#| fig-cap: "**The costliest tenth of the patients carries three fifths of the verified amount.** Unit: per cent of the weighted verified amount carried by the costliest 1, 5, 10 and 20 per cent of the patients with a hospital claim. Source: BPJS Kesehatan Sample Data, regular sample, 2015-2024; weighted by PSTV15."
+#| fig-width: 8
+#| fig-height: 4
+# Pillar H, H.2: figure, concentration of cost among patients (Pareto). Reads A$pareto; writes outputs/tables/H3_pareto.csv (the companion table is in Appendix A.3).
+pa <- A$pareto
+addXL("H3_pareto", pa)
+ggplot(pa, aes(factor(top_pct), spend_share)) + geom_col(fill=AMBER, width=.6) +
+  geom_text(aes(label=paste0(spend_share,"%")), vjust=-0.5, size=3.2, color=NAVY, fontface="bold") +
+  scale_y_continuous(limits=c(0,100), expand=expansion(mult=c(0,.1))) +
+  labs(x="Top % of patients (by cost)", y="% of spend") + th()
+```
+
+```{r}
+#| label: tbl-cbg
+#| tbl-cap: "The 12 INA-CBG packages with the highest spending. Unit: claims (sample), billion rupiah (weighted) and rupiah per claim."
+# Pillar H, H.2: table, the 12 INA-CBG groups with the highest spend. Reads A$cbg_top; writes outputs/tables/H4_cbg_top.csv.
+cb <- A$cbg_top |> head(12)
+showtab(cb, NULL, "H4_cbg_top")
+```
+
+*Note.* The package text gives the Indonesian name of the INA-CBG group. A package may appear with different spellings. *Source:* BPJS Kesehatan Sample Data, regular sample, 2015-2024; weighted by PSTV15.
+
+## RQ8: Are the patients served and the corrections spread equally? {#sec-rq8}
+
+### Representation against the members {#sec-rq8-representation}
+
+**The self-paying and the formal-worker segments are over-represented among the patients, and the subsidised segments are under-represented (H7).** The representation index is `r N$repr_pbpu$text` for the self-paying segment and `r N$repr_ppu$text` for the formal-worker segment, against `r N$repr_apbn$text` for the central subsidised segment and `r N$repr_apbd$text` for the regional subsidised segment (@tbl-repr). A value above 1 indicates a larger share of patients than of members for the segment. The index uses the shares in @tbl-table1.
+
+```{r}
+#| label: tbl-repr
+#| tbl-cap: "Representation index of membership segment and island: the share of the group among the patients divided by the share among all members. Unit: weighted per cent of patients and of members. A value above 1 means over-representation among the patients."
+# Pillar I, I.0: table, representation index of the served patients against the general population. Reads A$repr_index; writes outputs/tables/I1_representation_index.csv.
+ri <- A$repr_index |> filter(char %in% c("Segmentasi (Membership)","Membership Segment","Pulau","Island")) |>
+  select(char, level, Overall, GeneralPop, repr) |> arrange(char, desc(repr))
+showtab(ri, NULL, "I1_representation_index")
+```
+
+*Note.* The group Island is the island of residence. *Source:* BPJS Kesehatan Sample Data, regular sample, 2015-2024; weighted by PSTV15.
+
+### Served rate and correction rate by segment {#sec-rq8-gradient}
+
+**The proportion of members ever served rises from the subsidised to the self-paying segment, and the gradient is steeper for corrections (H7).** The cumulative served rate per 1,000 members is `r N$seg_pbpu$text` in the self-paying segment, `r N$seg_ppu$text` in the formal-worker segment, `r N$seg_nonw$text` among non-workers, `r N$seg_apbd$text` in the regional subsidised segment and `r N$seg_apbn$text` in the central subsidised segment (@fig-ses-cong). The cumulative correction rate per 100,000 members is `r N$cseg_nonw$text` among non-workers, `r N$cseg_pbpu$text` in the self-paying segment, `r N$cseg_ppu$text` in the formal-worker segment, `r N$cseg_apbd$text` in the regional subsidised segment and `r N$cseg_apbn$text` in the central subsidised segment (@fig-ses-corr). The gradient follows the membership segments, and claims cannot separate access from enrolment and diagnosis, so the gradient is an association. The correction rate includes patients with a cardiac package and no congenital code, so part of the gradient may reflect acquired heart disease.
+
+```{r}
+#| label: fig-ses-cong
+#| fig-cap: "**The proportion of members ever served is highest in the self-paying segment and lowest in the central subsidised segment.** Unit: weighted unique patients per 1,000 weighted members of the segment, 2015 to 2024. PBI means subsidised. Source: BPJS Kesehatan Sample Data, regular sample, 2015-2024; weighted by PSTV15."
+#| fig-width: 8
+#| fig-height: 4
+# Pillar I, I.1: figure, served rate per 1,000 members by membership segment. Reads A$ses_gradient; writes outputs/tables/I3_ses_gradient_congenital.csv.
+sg <- A$ses_gradient |> mutate(segmen=fct_reorder(segmen, rate_per1000))
+addXL("I3_ses_gradient_congenital", A$ses_gradient |> select(segmen,pbi,cong_wt,genpop_wt,rate_per1000))
+ggplot(sg, aes(rate_per1000, segmen, fill=pbi)) + geom_col(width=.66) +
+  geom_text(aes(label=rate_per1000), hjust=-0.1, size=3, color=NAVY, fontface="bold") +
+  scale_fill_manual(values=setNames(c(AMBER,NAVY), c("PBI (subsidised)","Non-PBI")), name=NULL) +
+  scale_x_continuous(expand=expansion(mult=c(0,.14))) +
+  labs(x="Congenital patients/1,000 members", y=NULL) + th()
+```
+
+```{r}
+#| label: fig-ses-corr
+#| fig-cap: "**The correction rate per 100,000 members is more than ten times higher among non-workers than in the central subsidised segment.** Unit: weighted unique patients with a correction per 100,000 weighted members of the segment, 2015 to 2024. PBI means subsidised. Source: BPJS Kesehatan Sample Data, regular sample, 2017-2024; weighted by PSTV15."
+#| fig-width: 8
+#| fig-height: 4
+# Pillar I, I.1: figure, correction rate per 100,000 members by membership segment. Reads A$ses_gradient_surg; writes outputs/tables/I3_ses_gradient_correction.csv.
+sgs <- A$ses_gradient_surg |> mutate(segmen=fct_reorder(segmen, rate_per100k))
+addXL("I3_ses_gradient_correction", A$ses_gradient_surg |> select(segmen,pbi,surg_wt,genpop_wt,rate_per100k))
+ggplot(sgs, aes(rate_per100k, segmen, fill=pbi)) + geom_col(width=.66) +
+  geom_text(aes(label=rate_per100k), hjust=-0.1, size=3, color=NAVY, fontface="bold") +
+  scale_fill_manual(values=setNames(c(AMBER,NAVY), c("PBI (subsidised)","Non-PBI")), name=NULL) +
+  scale_x_continuous(expand=expansion(mult=c(0,.14))) +
+  labs(x="Correction patients/100k members", y=NULL) + th()
+```
+
+### Formal measures of inequality {#sec-rq8-formal}
+
+**The inverse care law ratio is `r N$icl_agg$text` and the concentration index of the correction rate is `r N$ci$text`, so the corrections are concentrated in the non-subsidised segments (H7).** The weighted correction rate in the non-subsidised segments is `r N$icl_nonpbi$text` per 100,000 members against `r N$icl_pbi$text` in the subsidised segments, a ratio of `r N$icl_agg$text`, and the ratio of the self-paying segment to the mean of the two subsidised segments is `r N$icl_pbpu$text` (@tbl-formal). The concentration index uses the membership segment as an ordinal proxy of status because claims lack household wealth data, so the index measures concentration by segment alone.
+
+```{r}
+#| label: tbl-formal
+#| tbl-cap: "Formal measures of inequality in the correction rate: concentration index and inverse care law ratios. Unit: weighted patients with a correction per 100,000 members."
+# Pillar I, I.2: table, concentration index (Kakwani) and inverse-care-law ratios for surgical correction. Reads A$ses_gradient_surg; writes outputs/tables/I5_formal_equity.csv.
+source("R/arc_equity.R")
+# Equity uses language-invariant canonical segment labels (from the numeric segment code), never the display label: the English relabel renames
+# "Bukan Pekerja" to "Non-worker", which arc_seg_norm cannot recognise, so the segment would be dropped silently.
+seg_map_id <- c(`1`="Bukan Pekerja",`2`="PBI APBN",`3`="PBI APBD",`4`="PBPU (Mandiri)",`5`="PPU")
+sgs2 <- A$ses_gradient_surg |> mutate(seg_canon = seg_map_id[as.character(seg)], rate_prop = surg_wt/genpop_wt)
+ci  <- arc_ci(sgs2$seg_canon, sgs2$genpop_wt, sgs2$rate_prop, index="kakwani")
+icl <- arc_icl(sgs2$seg_canon, sgs2$genpop_wt, sgs2$rate_per100k)
+eqdf <- data.frame(
+  metric = c("Concentration Index (Kakwani), surgical correction",
+             "Inverse care law: non-PBI / PBI ratio (aggregate)",
+             "Inverse care law: PBPU / mean PBI ratio",
+             "PBI correction rate (per 100k)",
+             "Non-PBI correction rate (per 100k)"),
+  value = c(ifelse(is.na(ci$CI), ci$flag, sprintf("%+.3f", ci$CI)),
+            sprintf("%.2f x", icl$icl_aggregate), sprintf("%.2f x", icl$icl_pbpu),
+            fmt(icl$r_pbi), fmt(icl$r_nonpbi)))
+showtab(eqdf, NULL, "I5_formal_equity")
+```
+
+*Note.* The order of the segments for the concentration index is PBI APBN, PBI APBD, PBPU, PPU, non-worker. The index measures concentration by segment alone. Measuring household wealth requires household data. *Source:* BPJS Kesehatan Sample Data, regular sample, 2017-2024; ARC method for the concentration index.
+
+### Provinces with low correction rates {#sec-rq8-deserts}
+
+**The correction rate is highest in DKI Jakarta and lowest in Maluku Utara, a gap of `r N$gap_ratio$text`-fold, and the lowest provinces rest on few patients (H7).** The cumulative correction rate is `r N$des_top1$text` per 100,000 members in DKI Jakarta, `r N$des_top2$text` in Kalimantan Timur and `r N$des_top3$text` in Bali, against `r N$des_low1$text` in Maluku Utara, `r N$des_low2$text` in Papua and `r N$des_low3$text` in Nusa Tenggara Timur (@tbl-deserts). The five provinces with the lowest rates have `r N$des_n_lo$text` to `r N$des_n_hi$text` patients with a correction in the sample, so each rate moves with a few patients. The pattern agrees with the centralisation of the surgical centres in a few provinces and with the higher burden of congenital heart disease in the eastern provinces [@rahmat2025; @iqhrammullah2025], and the claims cannot show where the patients had the correction.
+
+```{r}
+#| label: tbl-deserts
+#| tbl-cap: "Cumulative correction rate per 100,000 members by province: the five highest and the five lowest provinces, and the gap to the highest province. Unit: weighted unique patients with a correction and weighted members of the sample, 2017 to 2024."
+# Pillar I, I.3: table, correction rate by province (highest and lowest) and the gap to the best province. Reads A$surg_rate_prov; writes outputs/tables/I4_correction_deserts.csv.
+sdp <- A$surg_rate_prov |> filter(prov_name!="Tidak diketahui", prov_name!="Unknown", surg_wt>0)
+best <- sdp$rate_per100k[1];
+desert <- sdp |> mutate(gap_vs_top = round(best/pmax(rate_per100k,1),1)) |>
+  select(prov_name, island, surg_wt, rate_per100k, gap_vs_top)
+showtab(rbind(head(desert,5), tail(desert,5)), NULL, "I4_correction_deserts")
+```
+
+*Note.* The correction patients include patients with a correction package and no congenital code. *Source:* BPJS Kesehatan Sample Data, regular sample, 2017-2024; weighted by PSTV15.

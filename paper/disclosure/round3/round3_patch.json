@@ -1,0 +1,88 @@
+{
+"paper": 44,
+"figures": 23,
+"figure_edits": {
+"17": [
+[
+"utt; stroke-linejoin: miter; fill: #BD8A42;' />\n",
+"<rect x='215.83' y='56.54' width='69.35' height=",
+"",
+512
+],
+[
+"ust='spacingAndGlyphs'>5.54% (150/2,707)</text>\n",
+"<text x='288.09' y='72.73' style='font-size: 8.5",
+"",
+512
+],
+[
+"stroke-width: 0.75; stroke-linecap: square;' />\n",
+"<text x='210.45' y='193.05' text-anchor='end' st",
+"",
+512
+]
+]
+},
+"text_edits": [
+[
+"enital code. Inpatient case fatality was 3.79%, ",
+". The verified amount for hospital claims totall",
+"highest in the chromosomal group at 23.61%, and the cleft group recorded fewer than 10 deaths",
+256
+],
+[
+"ents) have no congenital code in any claim, and ",
+" of the 2,242 have a cardiac package. The packag",
+"all but fewer than 10",
+128
+],
+[
+" the neural tube group, 5.54% in the heart group",
+" (<a href=\"#fig-cfr\" class=\"quarto-xref\">Figure ",
+" and 4.08% in the digestive group, while the cleft group recorded fewer than 10 deaths",
+128
+],
+[
+"se fatality is highest for chromosomal anomalies",
+". Unit: per cent of inpatient episodes with deat",
+"",
+128
+],
+[
+"e number of deaths and of episodes in the sample",
+". Source: BPJS Kesehatan Sample Data, regular sa",
+". The cleft group, with fewer than 10 deaths, is not shown",
+128
+],
+[
+"se fatality is highest for chromosomal anomalies",
+".</strong> Unit: per cent of inpatient episodes ",
+"",
+128
+],
+[
+"number of deaths and of episodes in the sample. ",
+"Source: BPJS Kesehatan Sample Data, regular samp",
+"The cleft group, with fewer than 10 deaths, is not shown. ",
+128
+],
+[
+"mal group and 5.54% in the heart group, against ",
+" in the cleft group. From 2015 to 2024, the veri",
+"fewer than 10 deaths",
+128
+],
+[
+"romosomal), 5.98% (neural tube), 5.54% (heart), ",
+" (cleft)</td>\n<td style=\"text-align: left;\">Deat",
+"fewer than 10 deaths",
+128
+],
+[
+"9%, highest in the chromosomal group with 23.61%",
+".</strong> Heart failure is recorded for 18.6% o",
+", and the cleft group recorded fewer than 10 deaths",
+128
+]
+]
+}

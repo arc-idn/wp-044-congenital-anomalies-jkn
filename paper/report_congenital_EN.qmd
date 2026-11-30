@@ -1,0 +1,113 @@
+---
+title: "Congenital Anomalies in National Health Insurance, 2015-2024"
+subtitle: "Patients served, surgical correction, hospital care, deaths, spending and equity, in the BPJS Kesehatan sample of national health insurance claims"
+author: "ARC Research Center, Non-Communicable Diseases"
+date: "2026-11-26"
+date-format: "D MMMM YYYY"
+pagetitle: "Congenital anomalies in JKN, 2015-2024 | ARC Institute"
+---
+
+```{=html}
+<!--
+==============================================================================
+Congenital anomalies in the National Health Insurance (JKN), 2015-2024  (canonical paper, English)
+
+HOW TO RUN IN RSTUDIO
+  1. Open "NCD-P-05.Rproj" (in the parent folder) in RStudio.
+  2. Open this file, analysis/report_congenital_EN.qmd, and press Render (or run quarto render report_congenital_EN.qmd in the analysis folder).
+     Output: analysis/report_congenital_EN.html. The numbers behind every exhibit go to analysis/outputs/tables/ (one csv for each), one workbook of
+     them to analysis/outputs/congenital_anomalies_tables.xlsx, and the register of every number in the text to analysis/outputs/_numbers.csv.
+     The render needs no database and no password. It takes about one minute.
+  The paper starts from the aggregate tables of the engine (congenital_anomalies_jkn_aggregates.rds) and from the raw hospital rows of the patients
+  (data/hospital_claims.rds, written once by R/00_extract.R). The render checks the counts of the rows against the aggregate file and stops if they differ.
+
+FLOW
+  congenital_anomalies_jkn_aggregates.rds   the aggregate tables of the engine (list A and the patient table pt)
+  data/hospital_claims.rds   raw hospital rows of the patients (other diseases, cost tables, size of the cohort rule)
+  R/01_bundle.R              loads the aggregate file
+  R/02_corrections.R         rebuilds the number of other diseases and the cost tables from the raw rows, with the parity checks
+  R/03_labels_en.R           English labels of the categories
+  R/04_setup.R               packages, options, ARC style (R/arc_style.R)
+  R/05_load.R                runs R/01 to R/03; palette, denominators, table helper
+  R/06_house.R               charts without a title of their own
+  R/07_text_helpers.R        number register of the text, table helper, run information
+  R/08_framework.R           the conceptual diagram
+  R/09_checks.R              checks of the data, size of the cohort rule, arithmetic checks (Appendix A.1)
+  R/10_numbers.R             every number quoted in the text, registered once
+  R/11_workbook.R            companion workbook and csv files
+  sections/*.qmd             the chapters of the paper; references.bib and R/apa.csl the sources and their style
+  outputs/                   everything the render writes
+==============================================================================
+-->
+```
+
+```{r}
+#| label: setup
+#| include: false
+# Setup of the render: stops unless the render runs in the analysis folder (Quarto runs the chunks of a document in the folder of the document),
+# then runs the steps of the paper in order. Reads data/ and R/; writes outputs/.
+stopifnot(file.exists("report_congenital_EN.qmd"))
+source(file.path("R", "04_setup.R"))             # step 4: packages, options, ARC style
+source(file.path("R", "05_load.R"))              # step 5: aggregate file, corrections, labels, palette, helpers
+source(file.path("R", "06_house.R"))             # step 6: charts without a title of their own
+source(file.path("R", "07_text_helpers.R"))      # step 7: number register, table helper, run information
+source(file.path("R", "08_framework.R"))         # step 8: the conceptual diagram
+source(file.path("R", "09_checks.R"))            # step 9: checks of the data and size of the cohort rule
+source(file.path("R", "10_numbers.R"))           # step 10: every number quoted in the text, registered once
+source(file.path("R", "11_workbook.R"))          # step 11: companion workbook
+knitr::opts_chunk$set(dev = "svglite", fig.ext = "svg", fig.align = "center", out.width = "100%")   # vector figures
+```
+
+::: {.edition-line}
+**Edition 6, 26 November 2026.**
+
+**Author and analysis:** ARC Research Center, Non-Communicable Diseases.
+:::
+
+# Abstract {.unnumbered}
+
+**Background.** Congenital anomalies cause an estimated `r N$who_neo$text` deaths among newborns within 28 days of birth each year. Heart defects are the most common severe type [@who2023birthdefects; @vanderlinde2011]. Indonesia counts about `r N$rahmat_chd$text` newborns with a congenital heart defect a year, and few centres perform paediatric cardiac surgery [@rahmat2025]. Little is known from national health insurance scheme (JKN) claims about how many patients with a congenital anomaly JKN serves, at what age patients first reach JKN, how often claims record a surgical correction, what care costs and whether access is equal across membership segments and provinces.
+
+**Methods.** The analysis used the 2015 to 2024 regular sample of the BPJS Kesehatan Sample Data, a one per cent sample of JKN households weighted to national projections. The cohort comprises `r N$n_pat$text` patients with a claim coded Q00 to Q99 in hospital or primary care or with a hospital claim for a cardiac or cleft correction package. The cohort represents `r N$wt_pat$text` weighted patients. The paper describes the number and profile of patients served, age at first claim, geography, recorded corrections, care setting and referral, hospital stay, deaths in hospital, other diseases, the amount verified by BPJS Kesehatan, and equity across membership segments and provinces. The paper reports weighted estimates without tests of significance.
+
+**Findings.** JKN served `r N$y24$text` weighted patients in 2024, compared with `r N$y15$text` in 2015, while the rate per 100,000 members fell to `r N$rate24$text` from `r N$rate15$text` because membership grew faster than the number of patients. Among patients with a recorded age, `r N$neo_inf$text` made the first claim before the first birthday and `r N$late$text` at 16 years or more. Among weighted patients, `r N$cov_fkrtl_only$text` had only hospital claims and `r N$cov_fktp_only$text` only primary-care claims. Claims record `r N$corr24$text` weighted correction episodes in 2024, at a rate of `r N$corr_rate24$text` per million members. Claims recorded a correction for `r N$cov_chd$text` of patients with a heart defect and `r N$cov_cleft$text` of patients with a cleft, while `r N$noq_surg_share_w$text` of weighted patients with a correction package had no congenital code. Inpatient case fatality was `r N$cfr_all$text`, ranging from `r N$cfr_cleft$text` in the cleft group to `r N$cfr_chrom$text` in the chromosomal group. The verified amount for hospital claims totalled IDR `r N$cost_all$text` billion over ten years. Corrections made up `r N$corr_cost_share$text` of the amount, and the costliest 10 per cent of patients accounted for `r N$par10$text`. The correction rate per 100,000 members was `r N$icl_nonpbi$text` in non-subsidised segments and `r N$icl_pbi$text` in subsidised segments.
+
+**Interpretation.** Claims record patients who reach JKN late and mostly in hospital. Corrections and spending are concentrated in a few segments, provinces and patients. The number of patients is a lower bound of the number of people with an anomaly. Many patients with recorded corrections have no congenital code. Interpreting the correction series as a series of congenital corrections therefore requires a congenital code alongside the package.
+
+**Keywords:** congenital anomalies; birth defects; congenital heart disease; national health insurance; claims data; surgical correction; health care costs; health inequality; Indonesia; JKN
+
+{{< include sections/p01_introduction.qmd >}}
+
+{{< include sections/p02_framework.qmd >}}
+
+{{< include sections/p03_data.qmd >}}
+
+{{< include sections/p05_methods.qmd >}}
+
+{{< include sections/p06_results.qmd >}}
+
+{{< include sections/p08_discussion.qmd >}}
+
+{{< include sections/p09_data_required.qmd >}}
+
+{{< include sections/p11_answers.qmd >}}
+
+# References {.unnumbered}
+
+::: {#refs}
+:::
+
+{{< include sections/p10_appendix.qmd >}}
+
+{{< include sections/s_codemap.qmd >}}
+
+{{< include sections/p10b_history.qmd >}}
+
+```{r}
+#| label: write-outputs
+#| include: false
+# Closing steps: the register of every number quoted in the text (outputs/_numbers.csv) and the companion workbook
+# (outputs/congenital_anomalies_tables.xlsx and one csv for each table in outputs/tables/).
+write_numbers()
+write_workbook()
+```

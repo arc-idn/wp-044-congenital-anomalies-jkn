@@ -1,0 +1,41 @@
+# Data {#sec-data}
+
+## Source {#sec-data-sources}
+
+The analysis used one source: the BPJS Kesehatan Sample Data, a one per cent sample of households enrolled in JKN (the regular sample) [@fatimah2025]. The three parts of the research release are the membership file, hospital claims (FKRTL) and primary-care claims (FKTP). The sample counts `r N$n_members$text` members. Each person's PSTV15 weight projects the sample to national membership. The estimates are weighted unless identified as sample counts. The weighted membership file totals `r N$w_members$text` million people, above the `r N$djsn24$text` million members the national social security council reported for 2024, so rates using the weighted file as denominator are lower than rates using the council total.
+
+Most results come from summary tables of counts from the cleaned claims. Counts of other diseases and cost figures come from the patients' hospital claims. The claims data include `r N$n_hosp_pts$text` patients with a hospital claim and `r N$n_rows$text` claims meeting the case rule. The claim counts agree with the summary tables. The institute's national surveys do not measure congenital anomalies, so the paper uses no survey source.
+
+## Cohort and definitions {#sec-data-defs}
+
+A **congenital-anomaly patient** is a member with at least one Q00 to Q99 claim in 2015 to 2024, or with hospital claims carrying a correction package for a heart defect or cleft. In hospital claims, a code counts if an admission, primary or secondary diagnosis field (FKL15A, FKL16, FKL17A, FKL18) starts with Q followed by two digits or the secondary diagnosis list (SDX) contains such a code. A primary-care code counts if the diagnosis field (FKP15) starts with Q followed by two digits. Of the cohort's `r N$n_pat$text` patients, `r N$n_hosp_pts$text` have a hospital claim, `r N$n_fktp_pts$text` have a primary-care claim and `r N$n_both$text` appear at both levels (@tbl-cohort). The cohort represents `r N$wt_pat$text` weighted patients over ten years.
+
+The **diagnostic group** follows a fixed priority order, so a patient with several anomalies counts once in the first applicable group: congenital heart disease (Q20 to Q28), cleft lip and palate (Q35 to Q37), neural tube defects and anomalies of the central nervous system (Q00 to Q07), digestive tract and abdominal wall (Q38 to Q45 and Q79), chromosomal anomalies including Down syndrome (Q90 to Q99), or other congenital anomalies. **Multiple anomalies** (Q89) count only as a comorbidity.
+
+A **surgical correction** is a hospital claim whose INA-CBG package names cardiac surgery, cardiothoracic surgery, cardiac catheterisation or an anomalous heart (the cardiac family), or names the repair of a cleft lip or palate (the cleft family). FKL19A records the package as text from 2017 and as a numeric code in 2015 and 2016, so the correction series starts in 2017. A **correction episode** is one date of correction for one patient. Under the cohort rule, a patient with a correction package but no code from Q00 to Q99 enters the cohort in the group of other congenital anomalies (@sec-data-checks).
+
+## Measures {#sec-data-measures}
+
+The annual **served rate** is the weighted number of patients with a claim in the year per 100,000 members of the national scheme. The **correction rate** is the weighted number of correction episodes per million members. **Age** is the age at the first claim for the anomaly, namely the member's age at first JKN contact for the anomaly, not age at birth. **Residence** is the member's province and district. The **registered facility** is the primary-care facility where the member is enrolled. **Cost** is the BPJS Kesehatan verified amount (field FKL48) for each hospital claim in the case universe, defined as claims with a Q00 to Q99 code or a correction package. Cost is weighted and expressed in current rupiah. **Inpatient case fatality** is the share of inpatient episodes whose discharge status records death.
+
+## What the checks of the data found {#sec-data-checks}
+
+Nine findings from the data checks affect interpretation and recur where relevant to the results.
+
+**An admission diagnosis field is empty in 2015 and 2016.** FKL15A has no value in either year, and FKL16 holds the admission diagnosis. The case definition uses all five hospital diagnosis fields, so claims in 2015 and 2016 identify patients. The comorbidity scan uses only FKL15A and SDX, so the scan identifies fewer comorbid conditions in both years.
+
+**Claims record the correction package as text from 2017.** Claims record the package as a numeric code in 2015 and 2016, so the claims cannot identify corrections in either year. The series for corrections, correction spending and the interval from diagnosis to correction therefore begins in 2017.
+
+**Most patients with a correction package have no code from Q00 to Q99.** Of the `r N$n_surg_pts$text` patients with a correction package, `r N$noq_surg_n$text` (`r N$noq_surg_share$text` of the sample patients, `r N$noq_surg_share_w$text` of the weighted patients) have no congenital code in any claim, and `r N$noq_surg_cardiac$text` of the `r N$noq_surg_n$text` have a cardiac package. The package alone brings patients without a congenital code into the cohort. Patients without a congenital code account for `r N$noq_pct_cohort$text` of sample patients and `r N$noq_pct_w$text` of weighted cohort patients, all in the group of other congenital anomalies. The claims cannot show whether a cardiac package for a patient without a congenital code treated a congenital defect, because packages for cardiac catheterisation or cardiothoracic surgery are also used for acquired heart disease. The service counts in @sec-rq4 and spending in @sec-rq7 include patients without a congenital code, and the Discussion revisits the inclusion.
+
+**Hospital diagnosis fields are available only for patients with a hospital claim.** Of the `r N$n_pat$text` patients, `r N$n_hosp_pts$text` have a hospital claim and `r N$n_no_hosp$text` are seen only in primary care. The shares of other diseases therefore use the `r N$n_hosp_pts$text` hospital patients as the denominator, and the table of disease counts covers the same patients.
+
+**A missing diagnosis field counts as no diagnosis.** A patient whose claims left a field empty for one of the five conditions is counted as having no diagnosis for that condition, so the row for three or more conditions holds `r N$cc3_new$text` patients.
+
+**Age is missing for some patients.** The membership file records no date of birth for `r N$n_age_na$text` patients (`r N$age_na_pct$text` of the cohort), so shares by age group use only patients with a recorded age as the denominator.
+
+**The province is unknown for some patients.** Province is unknown for `r N$prov_unk_pct$text` of the weighted patients. The report shows rates of patients served only for provinces with at least 20 patients in the sample.
+
+**The weighted membership file exceeds the council total.** The weighted file totals `r N$w_members$text` million members, `r N$mem_excess$text` above the `r N$djsn24$text` million of the council for 2024, so the cumulative rates that divide by the weighted file are lower than the annual rates that divide by the council total.
+
+**Each correction episode carries the patient's weight.** The analysis applies the patient's weight to each correction episode, so annual weighted episodes and weighted patients are distinct measures. The paper reports correction episodes only for the correction series.
